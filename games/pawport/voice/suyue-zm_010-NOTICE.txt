@@ -1,0 +1,6 @@
+SuYue iRead Offline Matcha-TTS Model
+- Architecture & Code: k2-fsa/icefall (Apache-2.0), Matcha-TTS (MIT), sherpa-onnx (Apache-2.0)
+- Warm-start Decoder: LJSpeech Matcha-TTS (Public Domain / Apache-2.0)
+- Vocoder (downloaded separately by app): vocos-22khz-univ.onnx (Apache-2.0, BSC-LT/vocos-mel-22khz)
+- Fine-tuning Speech Data: Mozilla Common Voice CC0-1.0 voice-converted via FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (Apache-2.0) with hexgrad/Kokoro-82M-v1.1-zh studio voice prompts (Apache-2.0, LongMaoData commercial grant)
+- Lexicon Tools: pypinyin (MIT) / ToJyutping (BSD-2-Clause) / pycantonese (MIT) / OpenCC (Apache-2.0)

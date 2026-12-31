@@ -1,0 +1,56 @@
+/* Point of entry on the muster screen */
+.dots .gear-open{background:linear-gradient(#553414,#30170b);border-color:#efc07b;box-shadow:inset 0 0 0 2px #30150b,0 2px 9px #29100088;color:#ffe5ae}
+.dots .gear-open.ready{background:linear-gradient(#14584e,#0b2d2a);border-color:#9dceaa;color:#d0ffde}
+.dots .gear-open span{white-space:nowrap}
+.card-filters{display:flex;justify-content:center;gap:.46em;margin:.7em auto 1.18em}
+.card-filters button{padding:.3em 1em;border:1px solid #be985463;color:#ebd3ae;border-radius:4px;font-size:.92em}
+.card-filters button.on{color:#ffdf99;border-color:#e2b575;background:#76322085}
+.card-filters button:hover{background:#83532f}
+.fighter.blast .avatar{box-shadow:0 0 0 2px #feb69a,0 0 15px #ff582f}
+.fighter.supply .avatar{box-shadow:0 0 0 2px #a2ffda,0 0 15px #45dbbd}
+.fighter.supply .aim{background:#184c3c;color:#bcffdb;border-color:#9ad9bb}
+.fighter.blast .aim,.fighter.supply .aim{font-style:normal;font-size:.88em;white-space:nowrap}
+.buffs{flex-flow:column wrap-reverse;max-height:35%;align-items:flex-end}
+.buffs b{white-space:nowrap}
+.buffs b.sealed{color:#ffd5fe;background:#462348ef}
+.handcard .cost.reduced{background:#0c5345;color:#d7ffb7;border-color:#adecb7}
+.handcard .kind{position:absolute;top:33%;left:0;padding:.2em .9em .2em .62em;font:700 max(10px,.7em)/1.08 var(--serif);background:#35200eee;color:var(--tone);border-block:1px solid #f5d2939c;clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%)}
+.hand .label small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.handcard[data-card="26"] .label strong,.handcard[data-card="27"] .label strong,.handcard[data-card="28"] .label strong,.handcard[data-card="32"] .label strong{font-size:.81em;white-space:nowrap}
+.hand.many .kind,.hand.many .label small{display:none}
+.hand .label strong{white-space:nowrap}
+@media(max-width:720px) and (orientation:portrait){
+ .dots{gap:1.8vw}
+ .dots button{padding:.55em .7em}
+ .dots .position{font-size:.9em;letter-spacing:0}
+ .card-filters{gap:.32em}
+ .card-filters button{padding:.38em .62em}
+ .hand.crowd .kind,.hand.crowd .label small{display:none}
+ .hand:not(.crowd) .handcard:is([data-card="26"],[data-card="27"],[data-card="28"],[data-card="32"]) .label strong{font-size:.79em;letter-spacing:-.03em}
+ .hand:not(.crowd) .kind{font-size:clamp(8px,2.12vw,12px);top:32%}
+ .field .choices:has(> :nth-child(3)) button{padding:.38em .6em;white-space:nowrap}
+ .mine .buffs{max-height:56%}
+}
+@media(max-width:374px) and (orientation:portrait){
+ .dots button{padding:.5em .48em}
+ .card-filters button{padding:.35em .42em}
+ .field .choices:has(> :nth-child(3)) button svg{display:none}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .handcard .kind{font-size:8px;top:31%}
+}
+.insight .activation{font-style:normal;color:#a6f3d8;font-weight:600}
+@media(max-width:720px) and (orientation:portrait){
+ .handcard[data-card="32"] .label strong,.hand .handcard[data-card="25"] .label strong{font-size:.79em}
+}
+/* In wide hands, retain the model number at a legible size. */
+.hand .handcard .label{container-type:inline-size}
+.hand.many .handcard .label strong{font-size:min(.93em,17.6cqw)}
+@container (width < 78px){
+ .hand .handcard .label strong span{display:none}
+ .hand .handcard:is([data-card="26"],[data-card="27"],[data-card="28"]) .label strong{font-size:min(1.03em,19cqw)}
+ .hand .handcard[data-card="32"] .label strong{font-size:min(.95em,19cqw)}
+}
+@media(min-width:721px) and (orientation:portrait){
+ .many:not(:has(:nth-child(11))) .handcard{width:18%}
+}

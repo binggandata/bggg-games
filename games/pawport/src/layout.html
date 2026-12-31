@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>爪城前台 · Pawport</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#242436">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="app" class="withTabs">
+<header>
+<button id="area" title="城市地图 · 更换前台"><i class="map"><b></b></i><span></span><i class="arr"></i></button>
+<b id="score"><i class="coin"></i><span>0</span></b>
+<button id="lang" class="tag" aria-label="切换语言"></button>
+<button id="level" class="tag" aria-label="选择难度"></button>
+<button id="pause" aria-label="暂停和设置"><i></i><i></i></button>
+</header>
+<div id="hero">
+  <canvas id="world" width="960" height="452"></canvas>
+  <button id="animal" aria-label="重听顾客的要求"></button>
+  <button id="apology" hidden>我来道歉</button>
+  <aside>
+    <div id="who"><b id="name"></b><button id="byChar" hidden>拆字听</button><small id="numb"></small></div>
+    <div id="line" aria-live="polite"></div>
+    <div id="gloss"></div>
+    <div id="review" role="group" aria-label="分段重听" hidden>
+      <button id="firstLine" aria-pressed="false">重听原话</button>
+      <button id="replyLine" aria-pressed="false">重听回答</button>
+    </div>
+    <button id="need" hidden></button>
+    <nav>
+      <button id="listen" title="重听"><canvas width="72" height="72"></canvas>听</button>
+      <button id="slow">慢听</button><button id="blind" aria-controls="line" aria-expanded="false">显示原文</button><button id="translate" aria-controls="gloss" aria-pressed="false">译文</button><button id="ask">追问</button>
+    </nav>
+  </aside>
+</div>
+<section id="rail"></section>
+<div id="desk">
+  <canvas id="work" width="960" height="576"></canvas>
+  <button id="tray" class="drop" data-d="3" aria-label="交付托盘"></button>
+  <button id="bell" aria-label="按铃交付"><span>按铃交付</span></button>
+  <div id="machines"></div>
+  <div id="potClock" hidden></div>
+  <button id="price" hidden aria-label="听一遍总价"></button>
+</div>
+<div id="tabs" role="tablist"></div>
+<section id="rack" role="tabpanel"></section>
+<footer>
+  <button id="undo">撤回</button>
+  <button id="trash" class="drop" data-d="4" aria-label="垃圾桶，丢弃当前杯" title="点按或拖入杯子，丢弃后不能撤回" hidden>
+   <svg viewBox="0 0 80 80" aria-hidden="true">
+    <defs>
+     <linearGradient id="enamel"><stop stop-color="#8d2816"/><stop offset=".16" stop-color="#e5592e"/><stop offset=".33" stop-color="#ff975b"/><stop offset=".6" stop-color="#df5024"/><stop offset=".9" stop-color="#992813"/><stop offset="1" stop-color="#f67f40"/></linearGradient>
+     <linearGradient id="brass"><stop stop-color="#af5a23"/><stop offset=".19" stop-color="#ffdf88"/><stop offset=".31" stop-color="#ffffcf"/><stop offset=".58" stop-color="#ffd170"/><stop offset=".85" stop-color="#ad5d20"/><stop offset="1" stop-color="#ffdc7a"/></linearGradient>
+     <linearGradient id="coverPaint" x2="0" y2="1"><stop stop-color="#ffbb72"/><stop offset=".43" stop-color="#f26e33"/><stop offset="1" stop-color="#aa2912"/></linearGradient>
+    </defs>
+    <ellipse cx="40" cy="74" rx="26" ry="4" fill="#07140c" opacity=".55"/>
+    <path d="M12 22H68L62 69Q61 76 40 76T18 69Z" fill="url(#enamel)" stroke="#6b3116" stroke-width="2"/>
+    <path d="M17 66Q40 72 63 66L62 71Q40 78 18 71Z" fill="url(#brass)"/>
+    <path d="M21 35L24 62M59 35L56 62" fill="none" stroke="#8c260e" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+    <path d="M18 35L21 61M56 35L53 61" fill="none" stroke="#ffca89" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#fff2b9">
+     <ellipse cx="30" cy="46" rx="2.6" ry="3.6" transform="rotate(-24 30 46)"/><ellipse cx="36.6" cy="41" rx="2.7" ry="3.8"/><ellipse cx="43.4" cy="41" rx="2.7" ry="3.8"/><ellipse cx="50" cy="46" rx="2.6" ry="3.6" transform="rotate(24 50 46)"/>
+     <path d="M33 52Q40 41 47 52C54 62 44 58 40 58S26 62 33 52"/>
+    </g>
+    <ellipse cx="40" cy="23" rx="30" ry="8.5" fill="url(#brass)" stroke="#843c19" stroke-width="1.6"/>
+    <ellipse cx="40" cy="22" rx="26.7" ry="6.3" fill="#271813" stroke="#e19a4d" stroke-width="1.4"/>
+    <g class="bin-cover">
+     <path d="M31 13V8Q31 4 36 4H44Q49 4 49 8V13" fill="none" stroke="url(#brass)" stroke-width="5"/>
+     <path d="M7 20Q10 10 40 10T73 20L72 24Q40 32 8 24Z" fill="url(#coverPaint)" stroke="#8d3819" stroke-width="2"/>
+     <path d="M14 17Q23 11 48 13" fill="none" stroke="#ffe5a8" stroke-width="2.4" stroke-linecap="round"/>
+     <path d="M6 20Q40 27 74 20V25Q40 33 6 25Z" fill="url(#brass)"/>
+     <circle cx="11" cy="23" r="3" fill="#ffd782" stroke="#885020" stroke-width="1.4"/>
+    </g>
+   </svg>
+   <span class="bin-note" aria-hidden="true">松手丢弃</span>
+  </button>
+  <div id="hint" role="status"></div>
+  <button id="help" title="逐步提示本单要点的位置" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18c0-4-4-5-4-9a7 7 0 1 1 14 0c0 4-4 5-4 9ZM10 21h4M12 17v-6m-2-1 2 2 2-2"/></svg><span>提示</span></button>
+</footer>
+<dialog id="modal"><div id="sheet"></div></dialog>
+</main>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

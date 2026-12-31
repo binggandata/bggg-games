@@ -1,0 +1,40 @@
+/* The page number sits on the wood beside the tabs, leaving the card row full height. */
+#app:is([data-desk="6"],[data-desk="7"],[data-desk="8"]) #tabs{padding-right:16.5cqw}
+#app:is([data-desk="6"],[data-desk="7"],[data-desk="8"]) .drawer[aria-selected=true]:after{z-index:1}
+#app:is([data-desk="6"],[data-desk="7"],[data-desk="8"]) #rack{
+ --turn-width:clamp(36px,10.8cqw,54px);
+ position:relative;display:grid;
+ grid-template-columns:var(--turn-width) repeat(4,minmax(0,1fr)) var(--turn-width);
+ gap:1cqw;padding-inline:1.4cqw
+}
+#rackPage{
+ position:absolute;right:2.15cqw;bottom:calc(100% + .68cqw);
+ width:12.4cqw;height:6.8cqw;display:grid;place-items:center;
+ font:800 3.52cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;
+ color:#ffe19c;letter-spacing:.08em;text-shadow:0 .26cqw #391906;
+ background:linear-gradient(#361c10,#653718);border:.32cqw solid #d6a05c;
+ border-radius:1.9cqw;box-shadow:inset 0 .48cqw .55cqw #250e0b8c,0 .26cqw #f8c37670;
+ pointer-events:none
+}
+.rackTurn{
+ position:relative;height:17.5cqw;display:grid;place-items:center;
+ border-radius:2.7cqw;border:.34cqw solid #efc37b;
+ background:linear-gradient(155deg,#38776c,#184d45 65%,#103b36);
+ box-shadow:inset 0 .45cqw #fff5c64d,inset 0 -.64cqw #0b322e,0 .65cqw .72cqw #361605a6;
+ color:#ffe1a0
+}
+.rackTurn svg{
+ width:6.2cqw;height:6.2cqw;fill:none;stroke:currentColor;stroke-width:3.5;
+ stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .35cqw .15cqw #17150b66)
+}
+#rackPrev svg{transform:scaleX(-1)}
+#rackNext{grid-column:6}
+.rackTurn:disabled{
+ background:linear-gradient(#563018,#84461f);border-color:#b77b48;color:#c48b58;
+ box-shadow:inset 0 .55cqw .85cqw #3712038c,0 .38cqw #e9ad6466
+}
+@media(hover:hover){
+ .rackTurn:enabled:hover{background:linear-gradient(#438e79,#1b5a4d);color:#fff6cb}
+}
+.rackTurn:enabled:active{box-shadow:inset 0 .7cqw 1cqw #062b26aa}
+#app .rackTurn.cue{background:linear-gradient(#26896e,#0d5242);color:#fff6bc}

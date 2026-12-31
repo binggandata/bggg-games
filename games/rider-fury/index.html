@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#080f1c">
+<title>狂飙骑士 · RIDER FURY</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath fill='%23ffcb16' d='M30 2H60L41 25H55L6 63L23 35H9Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="home">
+    <div class="cover"></div>
+    <div class="flecks"></div>
+    <div class="creator"><img src="assets/creator.jpg" alt="" draggable="false">@饼干哥哥 出品</div>
+    <div class="wordmark">
+      <h1><img alt="狂飙骑士" src="assets/title.webp" draggable="false"></h1>
+      <div class="english"><i></i><strong>RIDER FURY</strong><i></i></div>
+    </div>
+    <nav id="menu" aria-label="主菜单">
+      <button class="race-button primary" data-do="tracks"><i data-icon="flag"></i><b>开始比赛</b><i data-icon="chevrons"></i></button>
+      <button class="race-button" data-do="armory"><i data-icon="swords"></i><b>武器库</b><i data-icon="arrow"></i></button>
+      <button class="race-button" data-do="garage"><i data-icon="bike"></i><b>我的车库</b><i data-icon="arrow"></i></button>
+    </nav>
+    <footer>
+      <button data-do="help"><i data-icon="gamepad"></i>操作指南</button>
+      <em></em>
+      <button data-do="records"><i data-icon="trophy"></i>赛事记录</button>
+    </footer>
+    <button id="vehicle" data-do="garage" aria-label="查看当前座驾"></button>
+  </div>
+  <div id="play" hidden>
+    <div id="sky"></div><canvas id="screen"></canvas><canvas id="effects"></canvas>
+    <div id="hud">
+      <div id="position"><small>排名</small><strong id="place">8</strong><span> / 8</span></div>
+      <section id="progress"><div><b id="trackTitle"></b><span id="distance"></span></div><div class="line"><i id="remaining"></i></div></section>
+      <div id="chaseBar" hidden>追缉值<div><i id="chaseFill"></i></div></div>
+      <div id="time"></div>
+      <button id="map" data-do="map" aria-label="小地图，切换路段与全程" aria-pressed="false" title="切换路段和全程地图 (V)">
+        <canvas width="400" height="276"></canvas><span><b>路段</b><kbd>V</kbd></span><strong></strong>
+      </button>
+      <button id="power" data-do="power" aria-label="使用道具或空中特技">
+        <svg viewBox="0 0 48 48" fill="currentColor" stroke="#070f20" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <g class="banana"><path d="M20 6l6-2 2 7-3 6q1 12 17 10l3 5q-8 8-17 1l4 9-7 2-7-12Q10 41 3 34l1-6q12 4 16-11l3-6z"/><path d="M20 17l5 1m-7 14 3-10 7 11" fill="none"/></g>
+          <path class="shield" d="M24 3l18 7q0 25-18 34Q6 35 6 10zM24 12v22q10-6 10-19z" fill-rule="evenodd"/>
+          <path class="dash" d="M1 8h13l12 16-12 16H1l12-16zm19 0h13l12 16-12 16H20l12-16z"/>
+          <path class="trick" d="M39 8v16H22l6-6C16 12 8 20 10 28q2 11 22 6l5 6Q8 51 3 31-1 5 32 11z"/>
+          <path class="empty" d="M6 12h36v27H6zM12 18v15h24V18z" fill-rule="evenodd"/>
+        </svg>
+        <span><b id="powerName"></b><small id="powerHint"></small></span><kbd>X</kbd>
+      </button>
+      <div id="drift" hidden><b id="driftHint"></b><div><i id="driftFill"></i></div></div>
+      <button class="square" data-do="pause" aria-label="暂停"><i data-icon="pause"></i></button>
+      <div class="gauges">
+        <div class="bar grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 20h18M4 16h16L15 5H9Z"/><path d="M8 16l4-7 4 7"/></svg><div><i id="balance"></i></div><b id="gripText"></b></div>
+        <div class="bar hp"><i data-icon="shield"></i><div><i id="health"></i></div><b id="hpText"></b></div>
+        <div class="bar energy"><i data-icon="bolt"></i><div><i id="energy"></i></div><b id="boostText"></b></div>
+      </div>
+      <div id="speedbox"><span id="gear"></span><div class="revs"><i id="rpm"></i></div><strong id="speed"></strong><b> KM/H</b></div>
+      <button id="weapon" aria-label="切换武器" data-do="swap"></button>
+      <div id="notice" aria-live="polite"></div><div id="countdown"></div>
+      <div id="keytips"><kbd>W</kbd> 油门　<kbd>A</kbd> <kbd>D</kbd> 转向　<kbd>S</kbd> 刹车　<kbd>J</kbd> 武器　<kbd>L</kbd> 踹　<kbd>K</kbd> 氮气　<kbd>X</kbd> 道具 / 特技</div>
+      <div id="touch">
+        <button data-key="left" aria-label="左转">◀</button><button data-key="right" aria-label="右转">▶</button>
+        <button data-key="brake">刹车</button><button data-key="nitro"><i data-icon="bolt"></i></button><button data-key="punch">直拳</button><button data-key="kick">侧踹<i id="kickGauge"></i></button><button data-key="fire">武器</button>
+      </div>
+    </div>
+  </div>
+  <div id="utility">
+    <button class="square" data-do="sound" aria-label="音效"></button>
+    <button class="square" data-do="screen" aria-label="全屏"><i data-icon="expand"></i></button>
+  </div>
+  <div id="overlay" hidden></div>
+</div>
+<script defer src="game.js"></script>
+</body>
+</html>

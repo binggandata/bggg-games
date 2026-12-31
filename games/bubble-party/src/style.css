@@ -1,0 +1,402 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none}
+:root{font-size:min(.18vw,.247dvh,3.8px);--ink:#422432;--brown:#603023;--text:#4a2d27;--cream:#fff4d2}
+body{background:#52caeb;color:var(--text);margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;font:900 10rem/1.2 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+h1,h2{margin:0;font-size:inherit;font-weight:900}
+canvas{display:block;pointer-events:none}
+button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0;display:flex;position:relative;justify-content:center;align-items:center;transition:transform .1s,filter .1s}
+button:focus-visible{outline:2rem solid white;outline-offset:1.5rem}
+button:hover{filter:brightness(1.09) saturate(1.12);transform:translateY(-1rem)}
+button:active,button.held{transform:translateY(1.5rem);filter:brightness(.96)}
+#sea{position:fixed;width:100%;height:100%;inset:0;image-rendering:pixelated}
+#app{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:523rem;display:grid;grid-template-columns:384rem 130rem;grid-template-rows:43rem 32rem 181rem 59rem 32rem;gap:8rem 9rem;grid-template-areas:"head head" "board mode" "board roster" "board stats" "guide action"}
+header,.tools,.timer,.mode,h2,#items,.stat,.guide,.command,#options,.unit{display:flex;align-items:center;justify-content:center}
+header{grid-area:head;justify-content:space-between;position:relative}
+#logo{height:46rem;width:auto;margin-left:-2rem;margin-top:-2rem;filter:drop-shadow(0 1.5rem 0 #30506c38)}
+.tools{gap:6rem}
+.panel,.gold,.wood{position:relative;border:2rem solid var(--ink);border-radius:6rem;background:var(--cream);box-shadow:inset 0 1.6rem #fffde9,inset 0 -2.3rem #edbb76,inset 1.6rem 0 #ffdc96,inset -1.6rem 0 #ffdc96,0 1rem var(--ink),0 3rem #1639523d}
+.wood{color:#fff8d7;background:linear-gradient(#b2562e 0 8%,#ad542c 8% 49%,#a04a27 49% 55%,#984624 55%);box-shadow:inset 0 1.5rem #ffcb73,inset 0 -1.8rem #743529,inset 1.6rem 0 #e78a45,inset -1.6rem 0 #d57741,0 1rem var(--ink),0 3rem #1639523d}
+.square{width:27rem;height:27rem;border-radius:6rem}
+.square canvas{width:15rem;height:15rem}
+.timer{position:absolute;left:50%;transform:translateX(-50%);gap:4rem;height:29rem;width:94rem;background:#462436;border-radius:7rem;box-shadow:inset 0 1.5rem #ffcf7d,inset 0 -1.8rem #ad5733,inset 0 0 0 2.6rem #f49a4c,0 1rem var(--ink),0 3rem #16395233}
+#clock{width:18rem;height:18rem}
+#digits{width:53rem;height:13rem}
+.field{grid-area:board;position:relative}
+#game{width:100%;height:100%;filter:drop-shadow(0 3rem 0 #0d405945);border-radius:6rem}
+.mode{grid-area:mode;justify-content:space-between;font-size:11rem;text-shadow:0 1.25rem #602727;letter-spacing:1rem;padding:0 3rem}
+.switch{width:22rem;height:24rem}
+.switch canvas{width:13rem;height:13rem}
+.back canvas{rotate:180deg}
+#app:not([data-state="ready"]) .switch{visibility:hidden}
+.roster{grid-area:roster;padding:3.4rem 8rem 5rem;display:flex;flex-direction:column}
+h2{font-size:10rem;letter-spacing:.7rem;gap:3.5rem;height:25rem;flex:none}
+h2:before,h2:after{content:"";flex:1;height:1.3rem;background:#db9a5a;box-shadow:0 1rem #ffffef;margin:0 2rem}
+h2 canvas{width:16rem;height:16rem}
+#players{display:grid;grid-template-rows:repeat(4,1fr);flex:1}
+.player{display:grid;grid-template-columns:34rem 1fr;align-items:center;padding:0 2rem;position:relative;gap:3rem}
+.player+.player:before{content:"";position:absolute;top:0;width:100%;height:1rem;background:repeating-linear-gradient(to right,#e5bd87 0 3rem,transparent 3rem 5rem)}
+.face{width:33rem;height:33rem;align-self:center}
+.info{display:flex;flex-direction:column;gap:2rem;min-width:0;align-items:flex-start}
+.name{display:flex;align-items:center;width:100%;gap:6rem;font-size:9.5rem}
+.tag{display:flex;align-items:center;justify-content:center;color:#fffdf0;height:9rem;min-width:18rem;background:#ab8060;padding:0 3rem;border-radius:2.2rem}
+.tag canvas{height:5rem;width:auto}
+.p1{background:#2488e6}.p2{background:#ed5654}#app[data-teams=true] .p2{background:#2488e6}
+.hp{height:10rem;width:37rem}
+.player.out .face,.player.out .name{filter:grayscale(1);opacity:.58}
+.stats{grid-area:stats;padding:2rem 7rem 6rem;display:flex;flex-direction:column}
+.stats h2{font-size:9.2rem;height:21rem}
+#items{flex:1;justify-content:space-around}
+.stat{gap:1.8rem}
+.stat canvas:first-child{width:19rem;height:19rem}
+.stat canvas:last-child{width:auto;height:8rem}
+.guide{grid-area:guide;justify-content:space-evenly;gap:1rem;font-size:8.8rem}
+.command{gap:1.5rem}
+.command span{margin-left:3rem}
+.command em{font-style:normal;opacity:.6;margin:0 2rem}
+kbd{font:900 8.2rem/1 Menlo,Consolas,monospace;display:inline-flex;align-items:center;justify-content:center;min-width:13rem;height:13.5rem;padding:0 2rem 1rem;border:1.05rem solid #63332a;background:#fffdf0;box-shadow:inset 0 -1.6rem #e8b879,0 .65rem #63332a;border-radius:2.5rem}
+kbd.wide{padding:0 6rem}
+kbd canvas{width:8rem;height:8rem}
+.guide i{height:12rem;border-left:1.2rem solid #e7bd87}
+.gold{background:linear-gradient(#fff59c 0 9%,#ffdf50 9% 50%,#ffcb22 50% 100%);box-shadow:inset 0 1.6rem #fff9bb,inset 0 -3rem #f78b23,inset 2rem 0 #ffed7a,inset -2rem 0 #ffbb2b,0 1rem var(--ink),0 3rem #16395244}
+.action{grid-area:action;letter-spacing:.8rem;color:#522822;font-size:13rem;gap:5rem;text-shadow:0 1rem #fff487;padding-bottom:1.5rem;-webkit-text-stroke:.32rem}
+.action canvas{width:14rem;height:14rem}
+.action:after{content:'';position:absolute;width:8rem;height:1.6rem;left:5rem;top:2.1rem;background:#ffffce;border-radius:1rem}
+.pads{display:none}
+#shade{z-index:10;position:fixed;inset:0;background:#18213c8c;display:grid;place-items:center}
+#shade[hidden]{display:none}
+.dialog{width:233rem;max-height:94dvh;padding:16rem 16rem 14rem;animation:pop .2s ease-out;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:center}
+.dialog *{touch-action:pan-y}
+@keyframes pop{from{transform:scale(.9);opacity:.5}to{transform:scale(1);opacity:1}}
+#close{position:absolute;right:5rem;top:5rem;width:20rem;height:20rem}
+#close canvas{width:10rem;height:10rem}
+.dialog h1{font-size:14rem;letter-spacing:1rem}
+#content{margin:10rem 0;line-height:1.7;font-size:8rem;font-weight:700}
+#content p{margin:6rem 0}
+#content .rules{text-align:left}
+.unit{justify-content:space-between;gap:3rem;padding:4rem 0;border-top:1rem dashed #e1b177}
+.unit canvas{width:15rem;height:15rem}
+.unit b{display:flex;align-items:center;gap:1rem}
+#options{gap:6rem;margin-top:10rem}
+#options button{height:25rem;min-width:82rem;padding:0 7rem 1rem;font-size:9rem}
+.podium{width:83rem;height:auto;display:inline-block;margin:-4rem 0 1rem}
+.results{display:grid;grid-template-columns:2fr repeat(2,1fr);align-items:center;text-align:center;margin-top:4rem}
+.results>div{padding:1.5rem 0}
+.results .label{background:#f9d99b}
+.itemRow{width:100%;display:flex;justify-content:space-around}
+#items.duo{flex-direction:column}
+#items.duo .itemRow{align-items:center;font-size:6rem}
+.duo .stat canvas:first-child{width:13rem;height:13rem}
+.duo .stat canvas:last-child{height:6rem}
+[hidden]{display:none!important}
+/* On touch screens the entire cross tracks the pointer, including diagonals. */
+.pad{position:relative;width:144rem;height:144rem;filter:drop-shadow(0 4rem #19335545)}
+.pad:before,.pad:after,.pad i:after,.pad i:before{content:'';position:absolute;inset:33% 0;border-radius:9rem;border:3rem solid var(--ink);background:#ffebbd}
+.pad:after,.pad i:after{inset:0 33%}
+.pad i:before,.pad i:after{z-index:1;margin:3rem;border:0;border-radius:6rem;background:#fff3d1;box-shadow:inset 0 3rem #fffdee,inset 0 -5rem #edac63}
+.pad i{position:absolute;inset:0}
+.pad i:after{z-index:0}
+.pad b{z-index:2;position:absolute;width:22rem;height:15rem;left:calc(50% - 11rem);top:10%;background:var(--ink);clip-path:polygon(0 100%,50% 0,100% 100%)}
+.pad b.s{top:auto;bottom:11%;rotate:180deg}
+.pad b.e,.pad b.w{top:calc(50% - 9rem);left:8%;rotate:-90deg}
+.pad b.e{left:auto;right:8%;rotate:90deg}
+.pad[data-move="0"] b.s,.pad[data-move="1"] b.e,.pad[data-move="2"] b.n,.pad[data-move="3"] b.w{background:#e75527;scale:1.2}
+.drop.gold{width:99rem;height:99rem;border-radius:50%;border-width:3rem;box-shadow:inset 0 5rem #fff8b0,inset 0 -8rem #fc8826,0 3rem var(--ink),0 6rem #19335545}
+.drop canvas{width:61%;height:auto;margin-bottom:6rem}
+@media (max-aspect-ratio:1/1){
+  :root{font-size:min(.248vw,.14dvh)}
+  #app{width:384rem;grid-template-columns:1fr 1fr;grid-template-rows:46rem 288rem 56rem 44rem 48rem 148rem;gap:11rem 13rem;grid-template-areas:"head head" "board board" "roster roster" "stats stats" "mode action" "pads pads"}
+  .guide,.roster h2{display:none}
+  #logo{height:40rem}
+  .timer{left:54%;height:34rem;width:95rem}
+  .tools{gap:5rem}.square{width:34rem;height:34rem}.square canvas{width:19rem;height:19rem}
+  .roster{padding:1rem 3rem 3rem}
+  #players{grid-template-rows:1fr;grid-template-columns:repeat(4,1fr)}
+  .player+.player:before{height:72%;top:14%;width:1rem;background:#dfbc89}
+  .player{gap:1rem;padding:0 3rem;grid-template-columns:40rem 1fr}
+  .face{width:40rem;height:40rem}.name{font-size:0;gap:0}.hp{width:41rem;height:11rem}
+  .name .tag{height:13rem}.tag canvas{height:8rem}
+  .stats{flex-direction:row;padding:3rem 7rem;align-items:center}
+  .stats h2{font-size:13rem;width:114rem}
+  .stat canvas:first-child{width:26rem;height:26rem}
+  .stat canvas:last-child{height:11rem}
+  .mode,.action{font-size:17rem}
+  .switch{width:35rem;height:38rem}.switch canvas{width:21rem;height:21rem}
+  .pads{display:flex;grid-area:pads;justify-content:space-between;align-items:center;padding:0 24rem 0 10rem}
+  .dialog{width:356rem;padding:21rem 19rem}
+  .dialog h1{font-size:22rem}
+  #content{font-size:14rem}
+  #close{width:35rem;height:35rem}#close canvas{width:15rem;height:15rem}
+  .unit{font-size:12rem;padding:12rem 0}.unit canvas{width:23rem;height:23rem}
+  #options{gap:16rem}#options button{font-size:16rem;min-width:116rem;height:42rem}
+}
+@media (pointer:coarse) and (min-aspect-ratio:1.001/1) {
+  :root{font-size:min(.145vw,.28dvh)}
+  #app{width:662rem;grid-template-columns:130rem 384rem 130rem;grid-template-rows:40rem 36rem 92rem 40rem 96rem;gap:8rem 9rem;grid-template-areas:"head head head" "mode board stats" "roster board stats" "roster board action" ". board ."}
+  .guide{display:none}
+  .pads{display:flex;position:absolute;bottom:-7rem;justify-content:space-between;width:100%;align-items:center;pointer-events:none}
+  .pad,.drop{pointer-events:auto}.pad{width:108rem;height:108rem;margin-left:11rem}.drop.gold{width:88rem;height:88rem;margin-right:18rem}
+  .roster h2{display:none}.face{width:29rem;height:29rem}
+  #items .itemRow{flex-direction:column;height:100%;align-items:center}
+  #items.duo{flex-direction:row}.stat{gap:6rem}
+  .stat canvas:first-child{width:25rem;height:25rem}
+  .stat canvas:last-child{height:11rem}
+  .duo .stat canvas:first-child{width:17rem;height:17rem}
+  .duo .stat canvas:last-child{height:8rem}
+  .square{width:33rem;height:33rem}#content{font-size:11rem}
+  .dialog{width:310rem}
+}
+.unit{display:grid;grid-template-columns:1fr 1fr;text-align:left;justify-items:center;gap:6rem}
+.unit b{width:84rem;gap:4rem;white-space:nowrap}
+.unit canvas{flex:none}
+.touch{display:contents}
+.touch+.touch{display:none}
+#app[data-duo=true] .touch{position:relative;display:flex;align-items:center}
+#app[data-duo=true] .touch+.touch{flex-direction:row-reverse}
+#app[data-duo=true] .touch+.touch .pad:before,#app[data-duo=true] .touch+.touch .pad:after{border-color:#b8313e}
+#app[data-duo=true] .touch:first-child .pad:before,#app[data-duo=true] .touch:first-child .pad:after{border-color:#214b9d}
+@media (max-aspect-ratio:1/1){
+  .unit b{width:131rem}
+  #items.duo .stat canvas:first-child{width:17rem;height:17rem}
+  #items.duo .stat canvas:last-child{height:9rem}
+  #items.duo .itemRow{font-size:9rem}
+  #items.duo .tag{height:13rem}
+  #app[data-duo=true] .pads{padding:0}
+  #app[data-duo=true] .pad{width:119rem;height:119rem}
+  #app[data-duo=true] .drop{width:58rem;height:58rem;margin:0 4rem}
+  #app[data-duo=true] .pad b{scale:.85}
+}
+@media (pointer:coarse) and (min-aspect-ratio:1.001/1){
+  #app[data-duo=true] .touch{width:130rem;height:105rem}
+  #app[data-duo=true] .pad{width:90rem;height:90rem;margin:8rem 0 0}
+  #app[data-duo=true] .drop{position:absolute;top:-3rem;right:0;margin:0;width:47rem;height:47rem}
+  #app[data-duo=true] .touch+.touch .drop{left:0}
+  .unit b{width:119rem}
+}
+/* Match lobby and team roster */
+button:disabled,button:disabled:hover{cursor:default;filter:none;transform:none}
+#room{gap:3rem;width:auto;padding:0 6rem;font-size:9rem}
+#room.paired{background:#d0ffd3}
+#modeName{flex:1;letter-spacing:.4rem;text-shadow:inherit;line-height:1.2}
+#app:not([data-state=ready]) .switch,#app[data-net=guest] .switch{display:none}
+#app:not([data-state=ready]) #modeName{gap:6rem;justify-content:space-evenly;font-size:9rem}
+#modeName b{color:#ffe681;font-size:9rem}
+#choices{grid-area:stats;display:flex;flex-direction:column;justify-content:space-between;padding:3rem 6rem 6rem;gap:2rem}
+#app[data-state=ready] .stats,#app:not([data-state=ready]) #choices{display:none}
+#choices>div{display:flex;gap:4rem}
+#chooseMap{gap:5rem;justify-content:flex-start;font-size:10rem;margin:0 2rem;flex:1}
+#chooseMap canvas{width:29rem;height:auto}
+#chooseMap b{margin-left:auto;font-size:15rem;color:#955339}
+#choices>div button,.use,.selectors button,.choices button,.costumes button,.mix button{
+  background:#ffe6b4;border:1rem solid #cb884c;border-radius:4rem;box-shadow:inset 0 1rem #fff6d0,0 1rem #d59956;color:#66341c
+}
+#choices>div button{font-size:8.4rem;flex:1;height:18rem}
+#choices #humans{background:#cbf1fd;box-shadow:inset 0 1rem #fafcfa,0 1rem #60a4bf;border-color:#5d95af;color:#245570}
+.player{width:100%;grid-template-columns:31rem 1fr;gap:5rem;justify-content:normal;text-align:left}
+.player:hover:not(:disabled){background:#ffdb88;border-radius:4rem}
+.player .face{width:29rem;height:29rem;padding:1rem;background:#ffdf9f;border-radius:5rem;box-shadow:0 1rem #dda15b;image-rendering:pixelated}
+.name{gap:1rem;justify-content:space-between;font-size:9.1rem}
+.name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.24rem}
+.name .tag{font-size:6.4rem;font-weight:900;min-width:15rem;background:var(--team);height:9rem;letter-spacing:-.2rem}
+.life{display:flex;align-items:center;gap:3rem;font-size:7rem;min-height:9rem}
+.life canvas{height:8rem;width:auto}
+.teamTag{color:var(--team);white-space:nowrap}
+.roleLabel{color:#8b5b3f}
+.critical{color:#ca3434}
+#toast{position:absolute;bottom:12%;max-width:92%;left:50%;translate:-50% 0;padding:4rem 10rem;border-radius:6rem;font-size:9rem;background:#452736ec;color:#ffeeb3;pointer-events:none;white-space:nowrap}
+.itemRow{align-items:center}
+.stat canvas:first-child{width:17rem;height:17rem}
+.use{width:20rem;height:20rem}
+.use canvas{width:95%;height:auto}
+.duo .use{width:14rem;height:14rem}
+#shade{touch-action:pan-y}
+#shade[data-kind=settings] .dialog,#shade[data-kind=heroes] .dialog{width:351rem;padding:12rem 16rem 14rem}
+#shade[data-kind=help] .dialog{width:296rem}
+#shade[data-kind=heroes] #content,#shade[data-kind=settings] #content{margin:6rem 0}
+#shade[data-kind=heroes] #options,#shade[data-kind=settings] #options{margin-top:7rem}
+#shade .selectors,#shade .choices,.costumes,.mix{display:grid;gap:5rem}
+.selectors{grid-template-columns:repeat(3,1fr);font-size:9rem}
+.selectors button,.costumes button,.mix button{min-height:21rem}
+.maps{grid-template-columns:repeat(3,1fr)}
+.choices button{flex-direction:column;line-height:1.4;font-size:9rem;padding:3rem;gap:1rem}
+.maps canvas{width:78rem;height:auto;image-rendering:pixelated}
+#shade button.picked{background:#ffda4f;border-color:#793f22;box-shadow:inset 0 1rem #fff6b5,0 1rem #a14e26;color:#4c241c}
+.cast{grid-template-columns:repeat(5,1fr)}
+.cast canvas{height:31rem;width:31rem;image-rendering:pixelated}
+.cast button{font-size:8.1rem;padding:1.8rem;min-width:0;letter-spacing:-.2rem}
+.look{display:flex;align-items:center;gap:11rem;justify-content:center;padding-bottom:7rem}
+.look canvas{width:55rem;height:55rem;image-rendering:pixelated}
+.look b{font-size:11rem}
+#content .look p{margin:2rem 0 4rem}
+.costumes{grid-template-columns:1fr 1fr}
+.costumes button{min-height:17rem}
+#roomCode{width:85%;user-select:text;-webkit-user-select:text;text-align:center;padding:5rem;color:var(--ink);border:1.25rem solid #ac703d;border-radius:5rem;font:bold 13rem/1.5 monospace}
+.unit b{width:116rem;white-space:normal}
+.unit small{display:block;font-size:6.6rem;font-weight:600;line-height:1.25}
+#app[data-state=ready] #pause{display:none}
+#app:not([data-state=ready]) #room:not(.paired){display:none}
+@media(max-aspect-ratio:1/1){
+  #room span{display:none}
+  #room{padding:0;width:34rem}
+  #app:not([data-state=ready]) #room.paired{display:none}
+  #logo{height:36rem}
+  .player{grid-template-columns:37rem 1fr;gap:1rem}
+  .player .face{width:35rem;height:35rem}
+  .player .name>span,.player .roleLabel,.player .teamTag{display:none}
+  .name{justify-content:start}
+  .name .tag{height:13rem;font-size:9rem}
+  .life{font-size:9rem;gap:1rem}
+  .life canvas{height:10rem}
+  #app[data-state=ready] .life{font-size:0;gap:0}
+  #app[data-state=ready] .life>*{display:none}
+  .life.idle::after,#app[data-state=ready] .life::after{content:attr(data-nick);font-size:10rem;white-space:nowrap;letter-spacing:-.3rem}
+  #choices{flex-direction:row;align-items:center;padding:4rem 8rem 6rem}
+  #chooseMap{font-size:14rem;gap:7rem}
+  #chooseMap b{margin-right:5rem}
+  #chooseMap canvas{width:35rem}
+  #choices>div{width:52%;gap:7rem}
+  #choices>div button{font-size:13rem;height:27rem}
+  #app:not([data-state=ready]) #modeName,#modeName b{font-size:14rem}
+  #toast{font-size:11rem}
+  .use{width:28rem;height:28rem}
+  .duo .use{height:17rem;width:19rem}
+  #shade[data-kind=help] .dialog,#shade[data-kind=heroes] .dialog,#shade[data-kind=settings] .dialog{width:371rem;padding:20rem 14rem}
+  .cast canvas{width:46rem;height:46rem}
+  .cast button{font-size:11.7rem}
+  .look canvas{width:76rem;height:76rem}
+  .look b{font-size:15rem}
+  .selectors,.maps button,.costumes{font-size:14rem}
+  .selectors button,.costumes button,.mix button{min-height:32rem}
+  .maps canvas{width:93rem}
+  #shade .choices,#shade .selectors{gap:8rem}
+  .unit b{width:150rem}.unit small{font-size:10rem}
+  #roomCode{font-size:20rem}
+}
+@media(pointer:coarse) and (min-aspect-ratio:1.001/1){
+  #choices{justify-content:center;gap:6rem;padding:5rem 8rem 9rem}
+  #chooseMap{flex-direction:column;font-size:12rem;gap:1rem;justify-content:center}
+  #chooseMap canvas{width:67rem}
+  #chooseMap b{display:none}
+  #choices>div{flex-direction:column;gap:5rem}
+  #choices>div button{min-height:22rem;font-size:11rem}
+  .player{grid-template-columns:25rem 1fr}
+  .player .face{width:24rem;height:24rem}
+  .stat{gap:3rem}
+  .duo .use{width:24rem;height:24rem}
+  .stat canvas:first-child{width:18rem;height:18rem}
+  #shade[data-kind=heroes] .dialog,#shade[data-kind=settings] .dialog{width:390rem;padding:8rem 16rem 10rem}
+  #shade[data-kind=heroes] #content,#shade[data-kind=settings] #content{font-size:9rem}
+  .cast canvas{width:26rem;height:26rem}
+  .maps canvas{width:56rem}
+  .unit b{width:108rem}
+  .unit small{font-size:8rem}
+}
+
+#app[data-net=""] #humans::before{content:"⇄ ";font-weight:900;margin-right:2rem}
+.cast button:disabled{filter:grayscale(.85);opacity:.55}
+
+/* Keep the credit with the lobby title, clear of the clock and controls. */
+.brand,.credit{display:flex;align-items:center;pointer-events:none}
+.brand{flex-direction:column}
+.credit{gap:3rem;font-size:8.7rem;line-height:1;white-space:nowrap;color:#34233d;
+  paint-order:stroke fill;-webkit-text-stroke:1.8rem #fff6d7;filter:drop-shadow(0 1rem #37708e66)}
+.credit img{width:14rem;height:14rem;border-radius:50%;border:1rem solid #633826;background:#fff}
+#app:not([data-state=ready]) .credit{display:none}
+#app[data-state=ready] #logo{height:36rem}
+@media(max-aspect-ratio:1/1){
+  #app[data-state=ready] #logo{height:35rem}
+  .credit{font-size:13rem;-webkit-text-stroke-width:2.6rem}
+  .credit img{width:20rem;height:20rem}
+}
+@media(pointer:coarse) and (min-aspect-ratio:1.001/1){
+  .brand{flex-direction:row;gap:7rem}
+  #app[data-state=ready] #logo{height:40rem}
+  .credit{font-size:11.5rem;-webkit-text-stroke-width:2.6rem}
+  .credit img{width:21rem;height:21rem}
+}
+
+/* Active gear has a stable location. Gold is equipped, grey needs a pickup. */
+#statName{display:none}
+.player.liveTalent .face{background:#fff089;outline:1.2rem solid var(--team)}
+.life{max-width:75rem;gap:2rem}
+.life canvas{min-width:0;object-fit:contain}
+#app[data-state=ready] .roleLabel{color:#815139;letter-spacing:.25rem}
+.stats{padding:3rem 5rem 5rem}
+#items{width:100%;height:100%;align-items:stretch}
+#items .itemRow{display:flex;flex-direction:column;justify-content:space-evenly;gap:1rem;min-width:0}
+.summary,.belt{display:flex;align-items:center;justify-content:space-evenly;width:100%;gap:2rem}
+.summary .stat{gap:1rem;font-size:8.8rem;font-variant-numeric:tabular-nums}
+.summary .stat.depleted{color:#ca4540}
+.summary .stat canvas:first-child{width:13.5rem;height:13.5rem}
+#items .use{flex:1;min-width:0;height:25rem;gap:1rem;flex-direction:row;font-size:7.6rem;white-space:nowrap;border-radius:4rem}
+#items .use canvas{width:14rem;height:14rem;image-rendering:pixelated}
+#items .use.selected{background:#ffda49;border:1.3rem solid #804121;box-shadow:inset 0 1.4rem #ffffbc,0 1.3rem #b95a2b;color:#482326}
+#items .use.missing{background:#ecdfc7;color:#897863;border:1rem dashed #bd9f7e;box-shadow:none}
+#items .use.missing canvas{opacity:.3;filter:grayscale(1)}
+#app[data-duo=true] .guide{font-size:7.5rem}
+#app[data-duo=true] .guide kbd{padding:0 1rem 1rem;min-width:12rem}
+#app[data-duo=true] .guide .tag{font-size:7.4rem;height:12rem;min-width:13rem}
+.special{display:flex;justify-content:center;align-items:center;gap:6rem;min-height:21rem;margin-bottom:6rem;border:1rem solid #d89b55;border-radius:4rem;background:#ffebbb;padding:3rem 4rem;line-height:1.3}
+.special b{color:#803d29;white-space:nowrap}
+.special span{text-align:left;font-weight:600}
+#shade[data-kind=heroes] .dialog{padding-block:8rem 10rem}
+#shade[data-kind=heroes] .cast canvas{height:29rem;width:29rem}
+.rules b{color:#995126}
+@media(min-aspect-ratio:1.001/1) and (pointer:fine){
+  #app[data-duo=true]:not([data-state=ready]){grid-template-rows:43rem 32rem 158rem 82rem 32rem}
+  #items.duo .itemRow{height:50%}
+  #items.duo .itemRow+.itemRow{border-top:1rem solid #e1b177;padding-top:1rem}
+  #items.duo .summary .stat{font-size:7.8rem}
+  #items.duo .summary .stat canvas:first-child{height:10rem;width:10rem}
+  #items.duo .use{height:18rem}
+  #items.duo .use canvas{width:12rem;height:12rem}
+}
+@media(max-aspect-ratio:1/1){
+  #app:not([data-state=ready]){grid-template-rows:46rem 288rem 56rem 60rem 48rem 148rem}
+  #items .itemRow{flex-direction:row;align-items:center;gap:6rem}
+  #items .summary{width:43%}
+  #items .summary .stat{font-size:13rem}
+  #items .summary .stat canvas:first-child{width:21rem;height:21rem}
+  #items .belt{width:56%;gap:4rem}
+  #items .use{font-size:12rem;height:39rem}
+  #items .use canvas{height:24rem;width:24rem}
+  #items.duo{flex-direction:row;gap:8rem}
+  #items.duo .itemRow{flex-direction:column;width:49%;gap:1rem}
+  #items.duo .summary,#items.duo .belt{width:100%}
+  #items.duo .summary .stat{font-size:11.5rem}
+  #items.duo .summary .stat canvas:first-child{height:15rem;width:15rem}
+  #items.duo .use{height:27rem;font-size:11rem}
+  #items.duo .use canvas{height:18rem;width:18rem}
+  #shade[data-kind=heroes] .cast canvas{width:46rem;height:46rem}
+  .special{min-height:42rem;margin-bottom:9rem;font-size:12.5rem;padding:5rem 8rem}
+  #shade[data-kind=heroes] .dialog{padding:18rem 14rem}
+  .life{max-width:43rem}
+}
+@media(pointer:coarse) and (min-aspect-ratio:1.001/1){
+  #items.duo{flex-direction:column}
+  #items .summary .stat{font-size:10rem}
+  #items .belt{flex-direction:column;height:80%;gap:4rem}
+  #items .use{width:100%;font-size:12rem;gap:8rem}
+  #items .use canvas{height:21rem;width:21rem}
+  #items.duo .summary .stat{font-size:8.5rem}
+  #items.duo .belt{flex-direction:row;height:36rem;gap:2rem}
+  #items.duo .use{flex-direction:column;gap:1rem;font-size:9rem;height:35rem}
+  #items.duo .use canvas{height:17rem;width:17rem}
+  #items.duo .itemRow+.itemRow{border-top:1rem solid #e1b177}
+  #shade[data-kind=heroes] .cast canvas{height:23rem;width:23rem}
+  #shade[data-kind=heroes] .cast button{padding:1rem}
+  #shade[data-kind=heroes] .look{padding-bottom:3rem}
+  .special{margin-bottom:3rem;min-height:17rem}
+}
+
+#items:not(.duo) .summary .stat:first-child::before{content:'可放';font-size:.85em}
+#shade[data-kind=help] .rules{line-height:1.42}
+#shade[data-kind=help] .dialog{padding-top:12rem;padding-bottom:12rem}
+@media(min-aspect-ratio:1.001/1) and (pointer:fine){
+  #shade[data-kind=help] .dialog{width:346rem}
+  #shade[data-kind=help] .unit b{width:144rem}
+}
+@media(max-aspect-ratio:1/1){
+  #items:not(.duo) .summary{width:46%}
+  #items:not(.duo) .belt{width:54%}
+  #items:not(.duo) .summary .stat canvas:first-child{height:18rem;width:18rem}
+  #items:not(.duo) .use{font-size:11.5rem}
+}

@@ -1,0 +1,75 @@
+/* Match overlays share the 1600 × 900 stage and preserve the touch zones. */
+#match.learning #tips,#match.replaying > :not(canvas):not(#finale){display:none}
+#mentor{
+ position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:1100px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding:20px 28px 22px 36px;isolation:isolate;
+ color:#fff4dc;background:linear-gradient(118deg,#112f40f7,#071623f7 55%,#051222fa);
+ border:1px solid #d7af70a8;box-shadow:0 12px 45px #0007,inset 0 0 0 5px #0f243366;
+}
+#mentor:before{content:"";position:absolute;left:-2px;top:18px;bottom:18px;width:4px;background:#f2c273;box-shadow:0 0 15px #f2c27399}
+.coach-copy{min-width:0;text-shadow:0 1px 3px #000}
+.coach-line{display:flex;gap:18px;align-items:center;white-space:nowrap}
+.coach-number{font:600 21px/1.4 var(--song);color:#e6c892;letter-spacing:1px}
+.coach-line strong{font:600 31px/1.3 var(--song);color:#ffdc99}
+.coach-input{color:#96fff6;font:600 21px/1 sans-serif}
+.coach-input kbd{font:700 23px/1.2 sans-serif;color:inherit;min-width:42px;background:#144044;border-color:#71f6e1a8;box-shadow:0 3px 0 #257274}
+.coach-goal{font-size:26px;font-weight:600;line-height:1.45;margin-top:8px}
+.coach-note{margin-top:4px;color:#c2d6e1;font-size:21px;line-height:1.4}
+.coach-controls{display:flex;align-items:center;gap:11px;flex:none}
+.coach-controls button,#skip-film{
+ font:600 22px/1.35 var(--song);padding:12px 19px;border:1px solid #f7d19269;
+ background:#091827b8;color:#ffe0a4;
+}
+.coach-controls button:active{background:#345368}
+.coach-controls #practice-fight{
+ border-color:#ffe7a7;color:#392109;background:linear-gradient(115deg,#cca054,#ffe8b4,#d2974f);
+ box-shadow:inset 0 0 0 2px #976732;
+}
+.coach-progress{display:flex;gap:6px;position:absolute;bottom:0;left:0;right:0}
+.coach-progress i{height:4px;flex:1;background:#7e9db644}
+.coach-progress i.past,.learned .coach-progress i.now{background:#7edbc7}
+.coach-progress i.now{background:#ffcf7d;box-shadow:0 0 9px #ffcf7d6e}
+#mentor.learned{border-color:#8cfde1}
+.learned .coach-goal,.learned .coach-line strong{color:#98ffe8}
+#mentor.live-tip{width:922px;padding-block:14px;bottom:20px}
+#mentor.live-tip .coach-goal{font-size:23px}
+#mentor.live-tip .coach-note{display:none}
+#mentor.closed{width:auto;padding:0;border:0}
+#mentor.closed:before,#mentor.closed .coach-copy{display:none}
+#touch .pad.needed{border-color:#ffdf9e;color:#fff1bc;background:#67471bbe;box-shadow:inset 0 0 20px #ffbd5980,0 0 0 5px #ffd89155,0 0 24px #ffbc55b9}
+#touch .pad.needed.on{background:#fff3c1;color:#3f270b}
+#match.drilling #hp0 .stock,#match.drilling #hp1 .stock{font-size:0}
+#match.drilling .stock:after{content:"∞";font:600 29px/18px sans-serif}
+#finale{position:absolute;inset:0;isolation:isolate;color:#ffe2a0;
+ background:linear-gradient(180deg,#030911 0 7%,#06121a9e 7.2%,transparent 22%,transparent 68%,#03091069 82%,#030910 93%),radial-gradient(ellipse at 4% 103%,#040811c4,transparent 43%)}
+#finale:before,#finale:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ffd78eaa 16%,#f8cf7a47 45%,transparent)}
+#finale:before{top:7%}
+#finale:after{bottom:7%}
+.replay-mark{position:absolute;top:12px;left:56px;font:600 28px/1.36 var(--song);letter-spacing:8px;display:flex;align-items:center;gap:20px}
+.replay-mark:before{content:"";display:block;width:11px;height:11px;transform:rotate(45deg);background:#ffcf7c;box-shadow:0 0 17px #ffaf45}
+.replay-move{position:absolute;bottom:82px;left:66px;text-shadow:0 3px 14px black,0 1px 2px #000;animation:film-title .38s ease-out both}
+.replay-move span{font:600 27px var(--song);letter-spacing:2px;display:block;padding-left:6px}
+.replay-move b{font:74px/1.28 brush,var(--song);letter-spacing:5px;color:#fff3d7}
+#skip-film{position:absolute;bottom:26px;right:40px;display:flex;align-items:center;gap:13px;font-size:25px;padding:14px 24px;border-color:#efd6a766}
+#skip-film svg{width:23px;height:23px}
+#skip-film kbd{min-width:54px}
+@keyframes film-title{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+@media(pointer:coarse),(max-width:1050px){
+ #mentor,#mentor.live-tip{width:630px;left:47%;bottom:12px;gap:7px;padding:15px 17px;flex-direction:column;align-items:stretch}
+ #mentor .coach-line{gap:13px}
+ #mentor .coach-number{font-size:22px}
+ #mentor .coach-line strong{font-size:29px}
+ #mentor .coach-input{margin-left:auto}
+ #mentor .coach-input kbd{font-size:25px;min-width:44px}
+ #mentor .coach-goal,#mentor.live-tip .coach-goal{margin-top:5px;font-size:26px;line-height:1.32}
+ #mentor .coach-note{font-size:22px;line-height:1.32}
+ #mentor .coach-controls button{font-size:25px;flex:1;padding:13px 7px}
+ #mentor.live-tip{padding:15px 18px}
+ #mentor.live-tip .coach-controls{position:absolute;right:0;top:-60px;width:102px}
+ #mentor.closed{width:auto;padding:0}
+ #mentor.closed .coach-controls{position:static}
+ #skip-film{font-size:31px;padding:20px 28px}
+ #skip-film kbd{display:none}
+}
+@media(prefers-reduced-motion:reduce){.replay-move{animation:none}}

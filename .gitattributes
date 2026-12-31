@@ -1,0 +1,17 @@
+*.js text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.command text eol=lf
+*.css text eol=lf
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.woff2 binary
+games/pawport/voice/bank.json -diff
+games/*/dist/index.html -diff linguist-generated
+games/*/index.html -diff linguist-generated
+games/ai-miner/index.html diff linguist-generated=false
+games/rider-fury/狂飙骑士.html -diff linguist-generated
+games/rider-fury/game.js -diff linguist-generated

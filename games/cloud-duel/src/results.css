@@ -1,0 +1,204 @@
+/* Full-width results scene, in the same 1600 x 900 coordinate space as the match. */
+#results{
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;
+  background:#071322;color:#fff6e1;--gold-ink:linear-gradient(165deg,#fffbe3 8%,#ffe5a0 40%,#efb55c 76%,#fff6d0 95%);
+  animation:reveal-results .28s ease-out both;
+}
+.result-landscape,.champion,.patina,.report,.winner-art,.winner-sign,.laureate,
+#results .honor-ring,#results .gold-stream,.embers,.embers i{position:absolute}
+.result-landscape{
+  inset:0;
+  background:linear-gradient(180deg,#08151f80,#050e17bf 30%,#04111dd9 76%,#0616239e),
+    linear-gradient(90deg,#091624 7%,#07192cb5 63%,#06122180),var(--battlefield) center/cover;
+}
+.champion{inset:0 auto 0 0;width:859px;pointer-events:none}
+.winner-art{
+  left:-26px;top:0;width:834px;height:834px;
+  mask-image:linear-gradient(to right,#000 66%,transparent 99%),linear-gradient(to bottom,#000 69%,transparent 99%);
+  mask-composite:intersect;
+  animation:hero-arrive .85s cubic-bezier(.16,.72,.21,1) both;
+}
+.patina{
+  inset:0;
+  background:linear-gradient(0deg,#020a14 0%,#03101af7 9%,#071623b0 25%,transparent 46%),
+    linear-gradient(90deg,#050d17d9 0%,#08142063 14%,transparent 37%,transparent 66%,#07142296 78%,#071421ef 88%,transparent),
+    radial-gradient(ellipse at 46% 34%,transparent 39%,#03111b61 61%,#091623b5);
+  mask-image:linear-gradient(to right,#000 75%,transparent 99%);
+}
+#results .honor-ring{
+  width:774px;height:774px;top:-45px;left:-5px;color:#ffd273;opacity:.75;stroke-width:1;
+  mask-image:linear-gradient(95deg,transparent,#000 16%,#0006 43%,#0009 60%,#000 80%,transparent 95%),
+    linear-gradient(0deg,transparent 7%,#000 26%,#000 83%,#0006);
+  mask-composite:intersect;
+  filter:drop-shadow(0 0 6px #fbb53e80);
+  animation:ring-arrive 1.3s cubic-bezier(.2,.8,.28,1) both;
+}
+#results .gold-stream{
+  width:830px;height:440px;left:-33px;bottom:-126px;opacity:.98;
+  mask-image:linear-gradient(90deg,#000 61%,transparent 95%);
+  filter:drop-shadow(0 0 6px #ffac44ce);animation:beam-in .9s .08s ease-out both;
+}
+.embers{inset:0;mix-blend-mode:screen}
+.embers i{
+  background:#ffdc8d;height:var(--r);width:calc(.72 * var(--r));border-radius:80% 5%;
+  box-shadow:0 0 6px 1px #ffb029d1,0 0 17px 3px #f58a0060;
+  animation:ember 4.4s var(--delay) ease-in-out infinite;
+}
+.laureate{
+  top:54px;left:32px;transform:rotate(-8deg);
+  filter:drop-shadow(0 5px 5px #000c) drop-shadow(0 0 22px #100904);
+  animation:honor-stamp .42s .24s cubic-bezier(.14,.7,.24,1) both;
+}
+.laureate strong{
+  display:block;writing-mode:vertical-rl;font:148px/.97 brush,var(--song);letter-spacing:-5px;
+  padding:10px 0 12px;
+  background:var(--gold-ink);background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.laureate span{
+  position:absolute;right:-28px;bottom:9px;padding:7px 3px 6px;
+  font:28px/1 brush,var(--song);letter-spacing:1px;writing-mode:vertical-rl;
+  background:#a82b1f;border:1px solid #ffc995;border-radius:5px;color:#ffeec8;
+  box-shadow:inset 0 0 0 2px #9c2915,inset 0 0 0 3px #efc38c;
+}
+.winner-sign{
+  left:38px;top:593px;width:638px;text-align:center;
+  filter:drop-shadow(0 2px 6px #000);animation:result-rise .62s .18s ease-out both;
+}
+.victor-name{
+  font:116px/1.15 brush,var(--song);letter-spacing:7px;
+  background:linear-gradient(#fffdf7 28%,#fff0cf 67%,#e7bb73);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.school-line{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  font:600 28px/1.3 var(--song);letter-spacing:3px;color:#ffe8bc;margin-top:8px;
+}
+.school-line i,.match-facts i{width:6px;height:6px;transform:rotate(45deg);background:#e7bd76}
+.seat-id{
+  color:var(--seat);letter-spacing:.5px;font:600 20px/1.15 "PingFang SC","Microsoft Yahei",sans-serif;
+  white-space:nowrap;
+}
+.school-line .seat-id{
+  background:#03121bdb;border:1px solid var(--seat);padding:5px 14px;
+  font-size:24px;letter-spacing:1px;border-radius:4px;
+}
+.report{
+  inset:0 65px 0 717px;
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+}
+#report-title,.match-facts,.match-facts span,.report-actions,.report-actions button{
+  display:flex;align-items:center;justify-content:center;
+}
+#report-title{gap:22px;margin:0;font:70px/1.2 brush,var(--song);letter-spacing:8px;white-space:nowrap}
+#report-title span{
+  padding-left:8px;background:var(--gold-ink);color:transparent;background-clip:text;-webkit-background-clip:text;
+  filter:drop-shadow(0 3px 5px #050d18);
+}
+#report-title .blade{width:215px;height:28px;color:#f9d998;stroke-width:1.1}
+#report-title .blade:last-child{transform:scaleX(-1)}
+.match-facts{
+  gap:26px;color:#efdfc6;font:normal 25px/1.5 "PingFang SC","Microsoft Yahei",sans-serif;
+  letter-spacing:2px;margin:11px 0 39px;text-shadow:0 2px 5px #040b16;
+}
+.match-facts span{gap:10px;font-variant-numeric:tabular-nums}
+.match-facts svg{width:26px;height:26px;color:#f1cd8b}
+.scores,.scores thead,.scores tbody{display:block}
+.scores{border-collapse:collapse;width:100%;table-layout:fixed;--row-height:105px;--portrait-size:78px}
+.scores tr{
+  display:grid;grid-template-columns:100px 244px 94px 94px 157px 1fr;
+  align-items:center;position:relative;text-align:center;
+}
+.scores td,.scores th{border:0;padding:0}
+.scores thead tr{
+  height:54px;color:#dfcfb4;
+  border-bottom:1px solid #d9b4725c;letter-spacing:2px;
+}
+.scores thead th{font:500 24px/1.3 var(--song)}
+.scores thead th:nth-child(2){text-align:left;padding-left:20px}
+.scores tbody{display:grid;gap:9px;margin-top:11px}
+.scores tbody tr{
+  height:var(--row-height);isolation:isolate;
+  --metal:#bfccdc;--edge:#bfdbef40;
+  font:700 36px/1 "Times New Roman","Liberation Serif",serif;
+  font-variant-numeric:lining-nums tabular-nums;
+  color:#faefdd;background:linear-gradient(106deg,#20374acc,#1b3143ba 50%,#172e43ac);
+  border-block:1px solid var(--edge);
+  animation:score-in .48s calc(.18s + var(--order) * .075s) cubic-bezier(.2,.76,.23,1) both;
+}
+.scores tr[data-rank="1"]{
+  --edge:#ffe09a;--metal:#ffd47e;
+  background:linear-gradient(102deg,#96632ea8,#59371970 76%,#905c2199),#30281c;
+  color:#ffe5a2;
+  box-shadow:inset 0 0 34px #ffbd4512,0 0 28px #fcad2d12;
+}
+.scores tr[data-rank="1"]:before{
+  content:"";position:absolute;inset:4px;border:1px solid #efc47878;
+  background:linear-gradient(105deg,transparent 39%,#ffeaac32 50%,transparent 61%) 115% 0 / 350% 100% no-repeat;
+  animation:gold-sheen 1.1s .32s ease-out both;
+}
+.scores tr[data-rank="1"]:after{
+  content:"";position:absolute;left:-6px;top:calc(50% - 6px);width:12px;height:12px;
+  background:#ffe4a4;box-shadow:0 0 8px #ffbc54,0 0 15px 2px #ffba43bd;transform:rotate(45deg);
+}
+.scores tr[data-rank="2"]{--metal:#cce5fc}
+.scores tr[data-rank="3"]{--metal:#ebac83}
+.insignia{display:grid;width:90px;height:74px;margin:auto;place-items:center;color:var(--metal)}
+.insignia b,.insignia svg{grid-area:1/1}
+.insignia b{font:italic bold 42px/1 "Times New Roman","Liberation Serif",serif;text-shadow:0 2px 6px #0007;padding:0 4px 3px 0}
+.insignia svg{width:84px;height:66px;filter:drop-shadow(0 1px 3px #0005)}
+.result-person{display:flex;gap:19px;align-items:center;text-align:left;padding-left:9px}
+.result-person .face{
+  width:var(--portrait-size);height:var(--portrait-size);flex-shrink:0;
+  border-radius:50%;box-shadow:0 0 0 2px #0b1019,0 0 0 3px var(--metal),0 3px 8px #0008;
+}
+.result-id{display:grid;gap:7px}
+.result-id strong{font:33px/1.1 brush,var(--song);white-space:nowrap;color:#fff9e9;letter-spacing:1px}
+[data-rank="1"] .result-id strong{color:#ffecae}
+.inflicted small{font-size:23px;padding-left:2px}
+.gems{display:flex;justify-content:center;align-items:center;gap:13px}
+.gems span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gems i{
+  width:15px;height:15px;transform:rotate(45deg);
+  background:#0512225c;border:2px solid #acb8c580;
+}
+.gems .lit{background:linear-gradient(115deg,#fffad9,#ffbb3d);box-shadow:0 0 12px #ffcb628c;border-color:#ffeaaf}
+.report-actions{gap:24px;margin-top:46px}
+.report-actions button{
+  height:87px;gap:16px;position:relative;
+  font:37px brush,var(--song);letter-spacing:3px;
+}
+.report-actions button:focus-visible{outline-offset:4px}
+.report-actions #return-lobby{flex:1;color:#ffe4b4;border:1px solid #ddbb79b0;background:#071729ba;box-shadow:inset 0 0 0 4px #071629,inset 0 0 0 5px #c5a66c36}
+.report-actions #return-lobby:hover{background:#233747}
+.report-actions #rematch{width:54%;font-size:40px}
+#rematch:focus-visible{border-color:#fff3c1;box-shadow:inset 0 0 0 3px #774510,inset 0 0 0 5px #fff4d0}
+.report-actions kbd{font:600 19px/1.3 sans-serif;color:inherit;letter-spacing:0;border-color:currentColor;opacity:.8}
+.report-actions svg{stroke-width:2.4}
+#results[data-players="3"] .scores{--row-height:120px;--portrait-size:88px}
+#results[data-players="2"] .scores{--row-height:146px;--portrait-size:102px}
+#results:not([data-players="4"]) .result-person{gap:15px;padding-left:2px}
+#results:not([data-players="4"]) .match-facts{margin-bottom:50px}
+#results:not([data-players="4"]) .report-actions{margin-top:58px}
+#results[data-players="2"] .result-id strong{font-size:31px}
+@media(pointer:coarse),(max-width:1050px){
+  .report-actions kbd{display:none}
+  .report-actions button{height:96px}
+  .seat-id{font-size:24px}
+  .scores thead th{font-size:27px;letter-spacing:1px}
+  .scores tbody tr{font-size:39px}
+  .match-facts{font-size:27px}
+  .result-id{gap:6px}
+}
+@keyframes reveal-results{from{opacity:0}to{opacity:1}}
+@keyframes hero-arrive{from{opacity:.6;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes ring-arrive{from{transform:rotate(-17deg);opacity:0}to{transform:rotate(0);opacity:.75}}
+@keyframes beam-in{from{opacity:0;transform:translateX(-70px)}}
+@keyframes honor-stamp{from{transform:rotate(-16deg) scale(1.3);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+@keyframes result-rise{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes score-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes gold-sheen{from{background-position:115% 0}to{background-position:-15% 0}}
+@keyframes ember{0%{opacity:0;transform:translate(0,33px)}35%{opacity:.95}100%{opacity:0;transform:translate(36px,-76px)}}
+@media(prefers-reduced-motion:reduce){
+  #results,#results *,#results *:before{animation:none!important}
+  #results .embers i{opacity:.58}
+}

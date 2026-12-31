@@ -1,0 +1,23 @@
+{
+  "name": "ai-sha",
+  "version": "4.2.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node tools/audition.mjs",
+    "test": "node tests/engine.mjs && node tests/tutorial-engine.mjs && node tests/trials.mjs && node tests/netbattle.mjs && node tests/relay.mjs",
+    "test:browser": "node tests/opening.mjs && node tests/browser.mjs && node tests/tutorial.mjs && node tests/modes.mjs && node tests/puzzles.mjs && node tests/drag.mjs && node tests/voices.mjs && node tests/media.mjs && node tests/hand.mjs && node tests/boards.mjs && node tests/equipment.mjs && node tests/result.mjs && node tests/audition.mjs 二十八将试音台.html && node tests/lan.mjs",
+    "preview": "node server.mjs",
+    "start": "node server.mjs",
+    "test:relay": "node tests/relay.mjs",
+    "test:lan": "node tests/lan.mjs"
+  },
+  "dependencies": {
+    "card-deck": "1.0.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.6",
+    "playwright-core": "1.58.0"
+  }
+}

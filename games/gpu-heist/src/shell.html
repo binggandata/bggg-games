@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080b0d">
+<title>显卡大劫案 · GPU HEIST</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.3 12 14m0 1.5V17"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14V5" stroke-width="4"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</svg>
+<div id="world" hidden><canvas id="view"></canvas><canvas id="hud"></canvas>
+  <div id="teams" hidden>
+    <div id="tacticalPanel">
+      <div class="boardTitle"><b id="phase"></b><span>HQ &nbsp; / &nbsp; 180 × 108 m</span></div>
+      <canvas id="tactics" width="2184" height="1320" aria-label="战术地图，北方朝上"></canvas>
+      <div id="security" aria-label="安保人员生命"></div>
+      <div class="legend"><span>● 我方</span><span>● 主力　○ 报点</span><span>◆ 授权</span><span>▥ 爆破门</span></div>
+    </div>
+    <div id="lineups"></div>
+  </div>
+  <div id="radio" hidden role="status">
+    <img id="talkPic" alt=""><div><div class="callSign"><b id="talkName"></b><small id="talkTag"></small></div><div id="talkLine"></div></div>
+  </div>
+  <div id="director" hidden><svg viewBox="0 0 50 50" width="42" height="42"><path fill="#cedde5" d="M5 24 2 8l6 4L12 3l18 2 11-4-3 6 10 1-3 17-9 13H15Z"/><path fill="#1f252e" d="M7 17h36v13l-8 9H15l-8-9Z"/><path stroke="#ff7649" stroke-width="4" d="m12 23 10 2m6 0 10-2"/><path stroke="#8594a1" stroke-width="3" d="m5 36 16 10h8l16-10"/></svg><div><small>金库守卫</small><br>黑夹克</div></div>
+  <div id="session" hidden></div><div id="revive" hidden></div><div id="stance" hidden>蹲姿</div>
+  <aside id="coach" hidden><div><small></small><span></span><b></b></div><p></p><button id="skipHint">H 跳过</button></aside>
+  <button id="order" aria-label="切换小队指令"></button>
+  <button id="pause" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+  <div id="pad" hidden>
+    <div id="stick"><span></span></div>
+    <button id="special" hidden></button><button id="drain">蒸馏</button><button id="bomb">投弹 2</button><button id="cast">技能</button><button id="swap">切枪</button><button id="fill" aria-label="补充 Token">补充<span>Token</span></button><button id="shoot">开火</button><button id="crouch" aria-pressed="false">蹲下</button><button id="jump">跳</button><button id="scope">瞄准</button>
+  </div>
+</div>
+<div id="home">
+  <header><span class="ident"><i></i>GPU HEIST</span><span class="division"></span><span class="versus">战术小队 &nbsp; / &nbsp; <span id="matchup"></span></span><span id="credit"><img alt="" src="data:image/jpeg;base64,CREATOR_IMAGE">@饼干哥哥 出品</span></header>
+  <main>
+    <div class="eyebrow"><span></span> NVIDIA 总部 &nbsp; // &nbsp; 算力金库</div>
+    <h1>显卡<span>大劫案</span></h1>
+    <div class="brief">
+      <span class="objective">夺取 <strong>3 张显卡</strong> 并撤离</span>
+      <div class="squadSetup">
+        <label for="squadSize">我方人数<small>含你</small></label>
+        <div class="stepper">
+          <button type="button" id="fewer" aria-label="减少我方人数">−</button>
+          <span class="sizePick"><select id="squadSize" aria-label="我方人数（含自己）"></select></span>
+          <button type="button" id="more" aria-label="增加我方人数">+</button>
+        </div>
+      </div>
+    </div>
+    <div id="rules">
+      <div role="group" aria-label="玩法选择"><button id="lab" aria-pressed="true">蒸馏行动</button><button id="classic" aria-pressed="false">经典夺卡</button></div>
+      <div id="ratings"></div>
+    </div>
+    <div class="row"><h2>选择你的特工</h2><span class="hairline"></span><button id="inspect">3D 角色预览 ↗</button><span id="count">01 / 10</span></div>
+    <div id="roster" role="group" aria-label="选择你的特工"></div>
+    <div id="skill"><kbd>F</kbd><b></b><span></span></div>
+    <div id="specialInfo" hidden><kbd>C</kbd><b></b><span></span></div>
+    <div class="actions"><button class="primary" id="start" disabled><svg><use href="#play"/></svg>开始行动<small>ENTER ↵</small></button><button class="ghost" id="online">多人联机</button><button class="ghost" id="training" aria-pressed="false">新手模式</button><button class="ghost" id="guide" title="操作说明" aria-label="操作说明"><svg><use href="#help"/></svg><span>操作说明</span></button></div>
+    <p id="error" role="alert"></p>
+  </main>
+  <footer><b>敌方主力</b><div id="rivals"></div></footer>
+  <div id="stamp">非官方同人游戏 &nbsp; / &nbsp; 虚构场景</div>
+</div>
+<div id="overlay" hidden>
+  <div class="panel">
+    <div class="eyebrow" id="event"></div>
+    <h2 id="status"></h2>
+    <p id="report"></p>
+    <p hidden id="lastWords"></p>
+    <div class="stats" id="stats"></div>
+    <button id="coachToggle" aria-pressed="false">新手模式</button><button class="primary" id="resume"></button>
+    <div class="actions"><button class="ghost" id="instructions">操作说明</button><button class="ghost" id="menu">返回选角</button></div>
+  </div>
+</div>
+<div id="tools">
+  <button id="sound" title="切换音效" aria-label="切换音效"><svg><use href="#audio"/></svg></button>
+  <button id="full" title="切换全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
+</div>
+<dialog id="gallery">
+  <button id="dismiss" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <div id="stage"><canvas id="model"></canvas><small>拖动旋转 &nbsp;·&nbsp; 滚轮缩放</small></div>
+  <div id="bio">
+    <div id="side" class="eyebrow"></div>
+    <h2 id="actor"></h2>
+    <p id="kit"></p>
+    <h4>我方小队</h4><div id="friends"></div>
+    <h4>敌方主力</h4><div id="foes"></div>
+    <button class="primary" id="choose"></button>
+  </div>
+</dialog>
+<dialog id="manual">
+  <button id="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <div class="eyebrow">FIELD MANUAL &nbsp; / &nbsp; 01</div>
+  <h2>行动简报</h2>
+  <p><b>新手模式</b>可在首页或暂停菜单开关。跟随小队提示完成任务，按 H 跳过当前提示。按住 <b>Ctrl</b> 或按 <b>Z</b> 切换蹲姿，触屏点「蹲下」。蹲下会降低视角和受弹高度，利用矮箱掩护时记得先起身再射击。</p>
+  <p><b>多人联机</b>由 2～3 名真人合作，房主开房，队友输入房间码。每人都可以授权、读取显卡和撤离。只要队友还活着，倒地 6 秒后会在基地重生。打开菜单不会暂停联机对局，房主离开将关闭房间。</p>
+  <p><b>单机我方人数</b>可在选角页调为 1 至 10 人，人数包含你自己。默认 3 人，由你和 2 名 AI 队友出战。选 1 人可单独行动，敌方人数保持不变。</p>
+  <p>我方在南侧集结，守卫分布在两翼和北侧金库。沿雷达路线激活 <b>A、B 授权终端</b>，穿过西翼晶圆铸造厂和东翼液冷机房，深入两端的显卡库取卡。两翼顺序任选。进入金库，击毁白发黑皮衣的「黑夹克」机甲，取走 <b>C 显卡</b>，返回入口蓝色光圈撤离。</p>
+  <p><b>敌方编制</b>为 10 名模型主力和 16 名安保。战术地图上红点是主力，橙色方块是安保。授权后可以走北环快线转场，也可以走南区货运港包抄。安保会巡逻，也会在终端激活、显卡失窃时赶来增援。</p>
+  <p><b>守卫会闪避，也会瞄头。</b>被爆头受到双倍伤害。准星旁的弧线指向来袭方向，头部中弹时会显示伤害。普通识别限 12 米内可见敌人，远射只反馈命中信息。</p>
+  <p><b>黑夹克</b>侧冲后举盾蓄力。横移避开红线，或用脉冲炸弹、千问脉冲打断重炮。护盾关闭后，瞄准散热时的金色头部标记。半血超频后，三路齐射还会追加一次瞄准，记得再躲一次。</p>
+  <div id="labManual">
+    <h3>蒸馏行动</h3>
+    <p><b>按住 T 或「蒸馏」</b>，瞄准 10 米内的队友或守卫约 1.4 秒。成功后从目标身上获得 10 点算力、6 点带宽和 12 点推理。算力影响射击伤害，带宽影响移速，推理影响蒸馏速度。松手即可中断。净增减上限各 3 层，冷却 12 秒。按 Tab 或点雷达查看双方实时属性。</p>
+    <p><b>失智</b>后行动减慢，会随机向附近的人开枪。你仍能移动和转向。跟随路线返回己方集群，每秒恢复 40 生命，在圈内连续训练 1.2 秒解除失智。已转移的属性本局保留。蒸馏队友也会使其失控，注意误伤。</p>
+    <p><b>反制</b>时可拉开距离、躲进掩体，或让引导者损失 24 生命。豆包的护盾和 Kimi 的隐身也能断开连接。蒸馏守卫触发<b>上下文泄露</b>，紫色菱形标记他身边其他守卫当时的位置，持续 5 秒。</p>
+  </div>
+  <p><b>每位特工都有 F 和 C 两个技能</b>，两者独立冷却，可同时生效。触屏点击「技能」和对应的专属技能按钮。Qwen 需要对准 20 米内的守卫，文心可以在 6 秒内再次按 C 回溯。选角页可查看每个角色的效果。</p>
+  <p><b>角色台词</b>　遭遇对手时可能触发喊话，主力阵亡时会留下遗言。选角页点「3D 角色预览」可试听、查看梗源。所有台词均为游戏戏仿，非真人引语。关闭语音后仍显示字幕。</p>
+  <button id="toggleVoices" aria-pressed="true">角色语音 · 开</button>
+  <p>靠近终端按 <b>E</b> 授权，抵达展台后<b>按住 E 两秒</b>取卡。松开或离开会中断读取。拿卡恢复生命，绿色急救箱可补血。瞄准守卫的头部能造成额外伤害。</p>
+  <p>每开一枪消耗 <b>1 Token</b>。右下角显示当前武器的剩余量。按 <b>R</b> 或点「补充 Token」可以提前补满，用完后自动补充。</p>
+  <p><b>脉冲炸弹</b>会伤害并眩晕附近敌人，也能炸开两翼橙色门。开局携带 2 枚，A、B 卡各补 1 枚，最多 3 枚。爆炸不会伤及自己或队友。</p>
+  <p>有队友时，小队会按人数分配探路、包抄、救护和警戒任务。按 <b>Q</b> 或轻触雷达下的指令，依次切换到<b>固守</b>当前位置、<b>集合</b>到你身边、恢复<b>自主</b>行动。战术地图显示每人的分工。</p>
+  <div id="keys">
+  <span><kbd>W A S D</kbd>移动</span><span><kbd>鼠标</kbd>转向</span>
+  <span><kbd>左键</kbd>射击</span><span><kbd>右键</kbd>瞄准</span>
+  <span><kbd>1 2 3</kbd>切换武器</span><span><kbd>R</kbd>补充 Token</span>
+  <span><kbd>Shift</kbd>疾跑</span><span><kbd>空格</kbd>跳跃</span>
+  <span id="drainKey"><kbd>T</kbd>按住蒸馏</span><span><kbd>G</kbd>投掷炸弹</span><span><kbd>F</kbd>特工技能</span><span><kbd>C</kbd>专属技能</span><span><kbd>Esc</kbd>暂停</span><span><kbd>Tab</kbd>战术地图</span><span><kbd>E</kbd>授权 / 取卡</span>
+  </div>
+  <p class="note" id="inputHint">鼠标未锁定时，直接移动也能转向。靠近窗口左右边缘可持续转身。也可以用方向键转向、J 键射击。</p>
+  <button id="ok" class="primary">知道了</button>
+</dialog>
+<noscript>请启用 JavaScript 以运行游戏。</noscript>
+<!--CREDITS-->
+<script>/*SCRIPT*/</script>
+</body></html>

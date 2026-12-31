@@ -1,0 +1,262 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>哈利·波特 ｜ 魁地奇飞行杯</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0a0d15;color:#fff3cb;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:Georgia,"Songti SC",STSong,serif}
+main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size}
+canvas,.cover,.shade{position:absolute;inset:0;width:100%;height:100%}
+canvas{z-index:0}.shade{pointer-events:none;box-shadow:inset 0 0 8cqw #0f0e22a3;z-index:1}
+section,nav,#game,#touch{position:absolute;z-index:2}
+[hidden]{display:none!important}
+#home{background:linear-gradient(98deg,transparent 29%,#12111f0a 41%,#111424bd 65%,#0b1221f5 94%);text-align:center}
+#menu{position:absolute;top:7.4%;right:4%;width:43%;height:86%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#kicker{font:700 1.05cqw Georgia;letter-spacing:.46em;color:#e9c782;text-shadow:0 2px 3px black;margin:.15cqw 0 .18cqw}
+h1,h2,p{margin:0}
+h1{font-size:6.98cqw;line-height:1.34;font-weight:900;letter-spacing:-.065em;transform:skew(-6deg);background:linear-gradient(#e9ae52 10%,#fff8c6 29%,#ffe79b 48%,#ba762e 70%,#fff4ac 90%);color:transparent;background-clip:text;filter:drop-shadow(.12cqw .19cqw #4f2b16) drop-shadow(0 .3cqw .35cqw #0c0909)}
+h2{font-size:2.6cqw;letter-spacing:.16em;text-shadow:0 .2cqw .3cqw #0d0d11;color:#ffe5a2}
+.orn{display:flex;align-items:center;justify-content:center;gap:1cqw;width:100%;margin:.15cqw 0}
+.orn:before,.orn:after{content:'';height:1px;width:15%;background:linear-gradient(90deg,transparent,#f9da83)}
+.orn:after{transform:rotate(180deg)}
+button{font-family:inherit;color:#ffe9ae;cursor:pointer;font-weight:700;font-size:1.5cqw;outline-offset:4px;line-height:1.2;background:linear-gradient(#413543,#1a1924);border:1px solid #bc9558;box-shadow:0 2px 7px #10091273,inset 0 0 0 .21cqw #130d1d89;border-radius:.3cqw;padding:.7cqw 1.55cqw;white-space:nowrap}
+button:hover{filter:brightness(1.24);color:#fff8ca}button:active{transform:translateY(2px)}
+.primary{font-size:2cqw;letter-spacing:.23em;padding:.96cqw 0;width:21cqw;background:linear-gradient(#a32f32,#671526 66%,#470e1e);box-shadow:inset 0 0 0 .2cqw #3c1822,inset 0 0 0 .28cqw #efb953,0 .35cqw 1.3cqw #0007;border:2px solid #ffde8e;color:#ffecaf;text-shadow:1px 2px 3px #281118}
+#pick{display:flex;align-items:center;justify-content:space-between;width:24cqw;margin:2.57cqw 0 1.78cqw}
+#pick button{border:0;background:none;font-size:3.1cqw;padding:.2cqw 1cqw;box-shadow:none}
+#name{font-size:1.94cqw;font-weight:bold;text-shadow:0 2px 3px #10101a}
+#ability{font:1.06cqw/1.8 sans-serif;color:#edc882;margin-top:.25cqw}
+#how{border:none;background:none;box-shadow:none;font-size:1.34cqw;margin-top:.85cqw}
+#crest{width:14.4cqw;color:#f2c578;filter:drop-shadow(0 .1cqw .21cqw #120b17);margin-bottom:.78cqw}
+#play{--cut:polygon(0 50%,5% 23%,5% 7%,32% 7%,36% 0,64% 0,68% 7%,95% 7%,95% 23%,100% 50%,95% 77%,95% 93%,68% 93%,64% 100%,36% 100%,32% 93%,5% 93%,5% 77%);clip-path:var(--cut);isolation:isolate;position:relative;width:26cqw;background:linear-gradient(#fff9c4,#a66b28 27%,#ebbd61 44%,#fffac2 51%,#a56c27 62%,#ffe5a0);padding:1.33cqw 0 1.33cqw .23em;box-shadow:none;border:0}
+#play:before,#play:after{position:absolute;content:"";inset:.16cqw;z-index:-1;background:#3e1820;clip-path:var(--cut)}
+#play:after{inset:.32cqw;background:radial-gradient(ellipse at top,#eb925f6b,transparent 57%),linear-gradient(#b84239,#8b1c2e 47%,#681122 52%,#430d19);border-block:1px solid #e7b877}
+#pick button{filter:drop-shadow(0 .18cqw .2cqw #000);color:#ffdc91}
+#tools{display:flex;gap:.38cqw;right:1.68%;top:3.2%;align-items:center;filter:drop-shadow(0 .2cqw .24cqw #13090d50)}
+#tools button{font-size:1.2cqw;display:flex;gap:.5cqw;align-items:center;padding:0 .96cqw;background:linear-gradient(135deg,#2f2a31,#101423f5);border-radius:2cqw;height:2.97cqw;border:1px solid #d2ad67}
+#tools button:not(#mix){width:2.97cqw;justify-content:center;padding:0}
+#tools svg{width:1.57cqw;height:1.57cqw;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tools #sound[aria-pressed=false] .on,#tools #sound[aria-pressed=true] .off{display:none}
+#tools #mix[aria-expanded=true]{background:#802232}
+#game{pointer-events:none;text-align:center;font-weight:bold;text-shadow:0 2px 4px black}
+#score{--ribbon:polygon(0 8%,33% 8%,36% 0,64% 0,67% 8%,100% 8%,96% 50%,100% 92%,68% 92%,64% 100%,36% 100%,32% 92%,0 92%,4% 50%);position:absolute;top:2.1%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr 2.5fr 1fr 1fr;align-items:center;color:#ffebbe;clip-path:var(--ribbon);padding:0 2.05cqw;font-size:1.27cqw;width:32cqw;height:4.25cqw;background:linear-gradient(#d39b54,#fff2b1 43%,#b77b3e 54%,#f7cd74);isolation:isolate}
+#score:before,#score:after{content:"";position:absolute;inset:.14cqw .27cqw;clip-path:var(--ribbon);background:linear-gradient(90deg,#4e0c16 0,#8d2025 16%,#4c111d 36%,#172932 64%,#215358 84%,#113536);z-index:-1}
+#score:after{inset:.34cqw .6cqw;opacity:.6;background:linear-gradient(180deg,#f291571f,#2922301a 49%,#190c185e 50%,#10081430 88%,#db993b35)}
+#score b{font:bold 2.13cqw Georgia;color:#ffe5a0;font-variant-numeric:lining-nums tabular-nums}
+#score #time{display:grid;place-items:center;height:95%;border-inline:.11cqw solid #d8ac60;box-shadow:0 0 0 .22cqw #261d22;background:linear-gradient(#392a32,#12131d);font-size:2.36cqw;letter-spacing:.042em;margin-inline:1cqw}
+#pilot{position:absolute;left:0;display:flex;align-items:center;gap:.76cqw;white-space:nowrap;isolation:isolate;padding:.59cqw 2.9cqw .59cqw 1.88cqw;border-block:.09cqw solid #d6ae68;clip-path:polygon(0 0,100% 0,91% 50%,100% 100%,0 100%);font-size:1.37cqw;letter-spacing:.068em;background:linear-gradient(110deg,#12141ff5,#222331ed)}
+#pilot{bottom:4%;background:linear-gradient(105deg,#370f18,#711828f2);padding-right:3.6cqw}
+#stage:before{content:"✦";font:1.5cqw Georgia;color:#f2c57f}
+#pilot:before{content:attr(data-number);font:bold 1.7cqw/1.08 Georgia;color:#ffdb77;border-right:1px solid #dabb70;padding-right:.85cqw}
+#hint{position:absolute;bottom:3.3%;left:50%;transform:translateX(-50%);font:600 1.24cqw/2.45 sans-serif;background:linear-gradient(90deg,transparent,#10111cc9 14% 86%,transparent);padding:0 4.6cqw;white-space:nowrap}
+#hint:before,#hint:after{content:'';position:absolute;left:6%;width:88%;height:1px;top:0;background:linear-gradient(90deg,transparent,#f3c581ac,transparent)}
+#hint:after{bottom:0;top:auto}
+#msg{position:absolute;top:17.65%;width:max-content;left:50%;transform:translateX(-50%);font-size:2.22cqw;letter-spacing:.03em;color:#fff2bd;text-shadow:0 .16cqw .3cqw #180808,0 0 .7cqw #180808}
+#msg:not(:empty){animation:announce .24s ease-out both;padding:.48cqw 3.86cqw;background:linear-gradient(90deg,transparent,#2e14238f 22% 78%,transparent)}
+@keyframes announce{from{opacity:.1;transform:translate(-50%,.9cqw) scale(.88)}}
+#reticle{position:absolute;width:3.55cqw;height:3.55cqw;border:.13cqw solid;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 .57cqw #f6b83a,inset 0 0 .46cqw #ffbf40}
+#reticle:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.27cqw}
+#reticle:before{content:'';position:absolute;inset:-.54cqw;border:.22cqw solid currentColor;border-radius:50%;mask:conic-gradient(#000 6deg,transparent 6deg 84deg,#000 84deg 96deg,transparent 96deg 174deg,#000 174deg 186deg,transparent 186deg 264deg,#000 264deg 276deg,transparent 276deg 354deg,#000 354deg)}
+#modal{display:grid;place-items:center;background:#06081888;text-align:center}
+article{width:48cqw;border:1px solid #f2ca71;background:linear-gradient(150deg,#283449f5,#171526fa 66%,#301727f5);box-shadow:inset 0 0 0 .42cqw #211729,inset 0 0 0 .5cqw #b4965a,0 1cqw 4cqw #0008;padding:3cqw}
+#description{white-space:pre-line;font:1.36cqw/2 sans-serif;margin:1.7cqw 0}
+#actions{display:flex;gap:1cqw;justify-content:center}
+aside{display:none}@media(max-aspect-ratio:1/1){aside{display:block;position:absolute;top:14%;font-size:4vw}}
+#mixer{right:1.8%;top:10%;width:30cqw;padding:1.7cqw;background:linear-gradient(145deg,#221a1afc,#12141dfc);border:1px solid #dfbb77;box-shadow:0 1cqw 4cqw #000b,inset 0 0 0 .32cqw #20151a,inset 0 0 0 .4cqw #8a703d;z-index:5}
+#mixer h2{font-size:1.76cqw;text-align:center;margin-bottom:1.2cqw}
+#mixer label{display:flex;align-items:center;justify-content:space-between;font:1.2cqw sans-serif;line-height:3.8cqw}
+#mixer input{width:14.2cqw;margin:0;accent-color:#efbc60}
+#mixer output{width:3cqw;text-align:right}
+#mixer div{display:flex;justify-content:center;gap:1cqw;margin-top:1.4cqw}
+#mixer button{font-size:1.25cqw}
+/* Keep the score and opposing tally in the same field of view. */
+#stageGroup{position:absolute;left:0;top:3.2%;display:flex;gap:1.25cqw;padding:.66cqw 2.52cqw .66cqw 1.62cqw;align-items:center;border-block:.09cqw solid #d6ae68;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%);background:linear-gradient(112deg,#131525fa,#1f2030e6);white-space:nowrap}
+#stage{display:flex;gap:.65cqw;align-items:center;letter-spacing:.045em;font-size:1.34cqw}
+#goal{border-left:1px solid #dcba7775;padding-left:1cqw;font-size:1.17cqw;color:#f3d493;line-height:1.5cqw}
+#goal b{font:700 1.5cqw/1 Georgia;color:#fff0b9}
+#opponent{grid-column:4 / span 2;text-align:center;font:bold 1.64cqw/1.15 Georgia,"Songti SC",serif;color:#f8ffeb;white-space:pre;font-variant-numeric:tabular-nums lining-nums}
+#flight{position:absolute;right:0;bottom:3.2%;display:grid;grid-template-columns:auto 1fr;gap:.42cqw .65cqw;width:19.6cqw;padding:.54cqw 1.6cqw .54cqw 1.98cqw;background:linear-gradient(105deg,#151321ef,#101727e8);border-block:.09cqw solid #e0b562;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6% 50%);font:600 1.11cqw/1.18 sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#telemetry{grid-column:span 2;display:flex;justify-content:space-between;gap:.34cqw}
+#distance{color:#f6d892}
+#sprintLabel{font:700 1cqw/1 "Songti SC",serif;letter-spacing:.12em;color:#efcf90}
+#burn{height:.64cqw;border:1px solid #cba561;position:relative;align-self:center;background:#090b16;box-shadow:0 .12cqw .16cqw #0006}
+#burn:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#251a23b0 calc(20% - 1px) 20%)}
+#stamina{height:100%;width:100%;background:linear-gradient(0deg,#ce812a,#ffdd7c 63%,#fffac6)}
+#pressure,#spellAlert{position:absolute;left:50%;transform:translateX(-50%);top:10.9%;font:700 1.27cqw/1.85 sans-serif;letter-spacing:.06em;white-space:nowrap;padding:0 2.6cqw;color:#fff7d6;background:linear-gradient(90deg,transparent,#8e171df0 12%,#631626f2 84%,transparent);text-shadow:0 1px 3px #190507}
+#pressure:empty,#spellAlert:empty{display:none}
+#pressure:not(:empty):before,#pressure:not(:empty):after{content:"◆";vertical-align:middle;color:#ffcf81;padding:0 .7cqw;font-size:.74em}
+#spellAlert{display:flex;gap:.95cqw;align-items:center;color:#fffbde;letter-spacing:.09em;padding:0 1.8cqw;background:linear-gradient(180deg,#b03532,#771931 55%,#501224);border-block:1px solid #ffd68b;clip-path:polygon(0 0,100% 0,calc(100% - 1cqw) 50%,100% 100%,0 100%,1cqw 50%)}
+#spellAlert:before,#spellAlert:after{content:"";background:#ffe889;width:1.14cqw;height:1.14cqw;clip-path:polygon(0 0,39% 0,100% 50%,39% 100%,0 100%,56% 50%)}
+#spellAlert:after{transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){
+ #spellAlert:not(:empty){animation:incoming .44s ease-in-out infinite alternate}
+ @keyframes incoming{to{filter:brightness(1.27)}}
+}
+#game[data-phase="defend"] #pilot{background:linear-gradient(105deg,#17282f,#185044ee)}
+#game[data-phase="chase"] #reticle{filter:drop-shadow(0 0 .44cqw #ffd85f)}
+/* Spell crests sit over the flight instruments. Keep both keycaps and timers
+   legible even while the radial cooldown shade covers the spell artwork. */
+#spells{position:absolute;bottom:6.65cqw;right:1.5cqw;display:flex;gap:.78cqw}
+main:has(#mixer:not([hidden]),#modal:not([hidden])) #spells{display:none}
+#bolt{--glow:#ff753e;--light:#ffda8d;--dark:#66142a}
+#ward{--glow:#32e4f5;--light:#b3fdff;--dark:#143155}
+.spell{--size:4.38cqw;position:relative;display:flex;align-items:center;gap:.12cqw;isolation:isolate;width:8.8cqw;padding:0;border:0;background:none;box-shadow:none;color:#ffefc0;pointer-events:auto;text-shadow:0 .1cqw .25cqw #150712;font-size:1.14cqw;line-height:1.15}
+.spell *{pointer-events:none}
+.spell:before{content:"";position:absolute;z-index:-1;inset:12% 0 12% 23%;border:1px solid #cfad73;border-radius:0 .64cqw .64cqw 0;background:linear-gradient(140deg,var(--dark),#161420ef 50%);box-shadow:0 .18cqw .35cqw #0c09134a,inset 0 0 0 .16cqw #10091880}
+.spellIcon{position:relative;width:var(--size);height:var(--size);flex:none;display:grid;place-items:center;isolation:isolate;border-radius:50%;background:linear-gradient(155deg,#fffac0 10%,#dc9250 38%,#6f421b 53%,#ffd982 80%,#c4853c);box-shadow:0 0 0 .09cqw #32191d,0 .2cqw .6cqw #1008188f}
+.spellIcon:before,.spellIcon:after{content:"";position:absolute;inset:5%;border-radius:inherit}
+.spellIcon:before{background:radial-gradient(ellipse at 50% 46%,var(--glow) -18%,var(--dark) 65%,#080e21);box-shadow:inset 0 0 0 .12cqw #190f22,inset 0 0 0 .2cqw #fff0b04f}
+.spellIcon svg{width:81%;position:relative;color:var(--light);filter:drop-shadow(0 0 .25cqw var(--glow))}
+.spellCd{font:700 1.11cqw/1.16 Georgia,serif;font-variant-numeric:tabular-nums lining-nums;color:var(--light);display:block;margin:.16cqw auto 0}
+.spell:not(.cooling) .spellCd{width:1.65cqw;border:1px solid #e4c38982;border-radius:.23cqw;background:#0c101c73}
+.spellLabel{text-align:center;min-width:3.58cqw}
+.spell.cooling .spellIcon:after{background:conic-gradient(#090d20c9 var(--left,100%),transparent 0)}
+.spell.cooling .spellIcon svg{filter:saturate(.36)}
+.spell.cooling .spellCd{color:white}
+.spell.active .spellIcon{box-shadow:0 0 0 .1cqw #fffdda,0 0 .58cqw .19cqw var(--glow);background:white}
+.spell.active .spellIcon svg{filter:brightness(1.45) drop-shadow(0 0 .28cqw var(--glow))}
+.spell.active .spellIcon:after{opacity:.35}
+.spell:focus-visible{outline:.14cqw solid #ffea98}
+.spell:active{transform:scale(.95)}
+/* Home controls use native labels to match the current input device. */
+#controls{display:flex;align-items:center;justify-content:center;gap:1.48cqw;position:absolute;left:1%;width:98%;bottom:3.25%;white-space:nowrap;background:linear-gradient(90deg,transparent,#10121dcc 6%,#10121dd6 94%,transparent);font:600 1.11cqw/3.22cqw sans-serif;text-shadow:0 1px 2px #000;color:#f8e6bd}
+#controls:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#dda9679c,transparent);height:1px}
+#controls kbd{padding:.15cqw .46cqw;margin-right:.48cqw;border:1px solid #d6ab69a8;border-radius:.25cqw;box-shadow:0 .1cqw #d8a551;background:#322835a1;font:700 1.05cqw/1.3 sans-serif;color:#fff1bf}
+#controls .mobile{display:none}
+@media(pointer:coarse),(any-pointer:coarse){
+ #controls .keys{display:none}#controls .mobile{display:inline}
+ #controls{font-size:1.63cqw;line-height:4cqw}
+ #how,#ability{font-size:1.54cqw}
+ #pick{margin:2cqw 0 1.4cqw}
+ #tools button{font-size:1.57cqw;height:4.5cqw;border-radius:3cqw;padding:0 1.38cqw}
+ #tools button:not(#mix){width:4.5cqw}#tools svg{width:2.24cqw;height:2.24cqw}
+ #pilot{font-size:1.55cqw}
+ #flight{font-size:1.34cqw;width:21.7cqw;padding-left:2cqw;gap:.35cqw .6cqw}
+ #sprintLabel{font-size:1.24cqw}
+ #burn{height:1cqw}
+ #hint{font-size:1.43cqw;line-height:2.35;padding:0 2.6cqw}
+ #pressure,#spellAlert{font-size:1.55cqw}
+ #mixer{top:12%;width:39cqw}
+ #mixer label{font-size:1.45cqw;line-height:4.8cqw}
+ #mixer input{width:19cqw}
+ #mixer button{font-size:1.58cqw}
+}
+#touch{pointer-events:none;inset:0;z-index:3}
+#touch button{pointer-events:auto;position:absolute;display:grid;place-items:center;align-content:center;gap:.2cqw;box-shadow:inset 0 0 0 .32cqw #2214257d,0 .34cqw 1cqw #1a102566;padding:0;font:700 1.78cqw/1.2 "PingFang SC",sans-serif;background:linear-gradient(175deg,#454560dd,#17182bd6);border:1px solid #f2d58fe6;color:#ffefc3;letter-spacing:.04em;text-shadow:0 1px 3px #140c10;white-space:nowrap}
+#touch button:active{background:linear-gradient(#ba8339ed,#714012ed);color:#fff;transform:scale(.96)}
+#rise,#sink{right:2.2cqw;width:6.9cqw;height:7cqw;bottom:22.8cqw;border-radius:4cqw 4cqw 1.12cqw 1.12cqw}
+#sink{bottom:15.12cqw;border-radius:1.12cqw 1.12cqw 4cqw 4cqw}
+#rise:before,#sink:after{content:"";display:block;width:1.7cqw;height:.92cqw;clip-path:polygon(0 90%,50% 0,100% 90%,50% 56%);background:#ffda85}
+#sink:after{transform:rotate(180deg)}
+#touch #shoot{width:9.1cqw;height:9.1cqw;right:10.4cqw;bottom:11.35cqw;font-size:2.12cqw;border-radius:50%;background:radial-gradient(ellipse at top,#bf4541de,#681727ed 80%);border:.22cqw solid #f4cb78}
+#touch #pass{bottom:21.9cqw;right:12.55cqw;width:7cqw;height:7cqw;border-radius:50%;background:linear-gradient(#25465edb,#0c2644ed)}
+#touch #boost{bottom:8.3cqw;right:2.2cqw;width:7.8cqw;height:5.7cqw;border-radius:3.5cqw;letter-spacing:.06em;background:linear-gradient(#994c25eb,#4f241cec)}
+#joystick{position:absolute;width:14.8cqw;height:14.8cqw;border:1px solid #ffebc4ca;border-radius:50%;bottom:10.2cqw;left:4.2cqw;background:radial-gradient(#12162433,#11152696);box-shadow:inset 0 0 0 .46cqw #1515254d,0 .3cqw 1cqw #0d14244d;display:grid;place-items:center}
+#joystick i{position:absolute;color:#fff1c6;font:700 1.58cqw/1.2 sans-serif;white-space:nowrap;text-shadow:0 1px 3px #171327}
+#joystick i:first-child{top:1.06cqw}
+#joystick i:nth-child(2){bottom:1.06cqw}
+#joystick i:nth-child(3){left:.56cqw}
+#joystick i:nth-child(4){right:.56cqw}
+#knob{height:5.55cqw;width:5.55cqw;background:radial-gradient(circle at 45% 25%,#fff6d6c7,#d5ad6dd1);border:1px solid #f3deac;border-radius:50%;box-shadow:0 .3cqw .86cqw #09071e59}
+/* A second thumb column alongside pass and shoot. Match the game's touch
+   state, including laptops that also have a mouse connected. */
+main:has(#touch:not([hidden])) #spells{right:20.8cqw;bottom:11.75cqw;flex-direction:column;gap:1.55cqw}
+main:has(#touch:not([hidden])) .spell{--size:7.8cqw;width:var(--size);border-radius:50%;font:700 1.58cqw/1.28 sans-serif}
+main:has(#touch:not([hidden])) .spell:before{display:none}
+main:has(#touch:not([hidden])) .spellIcon svg{width:72%;margin-bottom:14%}
+main:has(#touch:not([hidden])) .spellLabel{position:absolute;bottom:-.18cqw;left:6%;right:6%;padding:.03cqw 0;background:linear-gradient(var(--dark),#121425);border:1px solid #e9c079;border-radius:.64cqw}
+main:has(#touch:not([hidden])) .spellCd{display:none}
+main:has(#touch:not([hidden])) .cooling .spellCd{position:absolute;display:block;bottom:137%;left:50%;transform:translateX(-50%);background:#0d1024bc;padding:.12cqw .35cqw;border-radius:.35cqw;font-size:1.9cqw}
+#byline{position:absolute;display:flex;align-items:center;top:3.2%;left:1.7%;gap:.63cqw;padding:.27cqw 1.06cqw .27cqw .3cqw;border:1px solid #f2ca81;border-radius:3cqw;background:linear-gradient(110deg,#402321eb,#111826ed);font:bold 1.24cqw Georgia,"Songti SC",serif;color:#ffe4a6;box-shadow:0 .15cqw .45cqw #16091063;text-shadow:0 .12cqw .2cqw black}
+#byline img{width:2.47cqw;aspect-ratio:1;border-radius:50%;border:.12cqw solid #d5a65f}
+#compass{position:absolute;top:11%;left:1.6%;width:7.6cqw;filter:drop-shadow(0 .15cqw .3cqw #07112699)}
+#turnCue{position:absolute;top:34%;font:700 1.32cqw/1.6 sans-serif;text-shadow:0 1px 4px black;padding:.28cqw .94cqw;background:#12131ed9;border:1px solid #eebc6b;border-radius:2cqw;color:#ffe79b}
+#game[data-phase="counterShot"] #compass,#game[data-phase="result"] #compass{display:none}
+#spells .spell:disabled{cursor:default;opacity:.56}
+@media (pointer:coarse){#byline{font-size:1.7cqw}#byline img{width:3.3cqw}#compass{width:9cqw}}
+</style></head><body>
+<aside>横屏体验更佳</aside>
+<main>
+<div class="shade"></div>
+<section id="home" class="cover"><div id="byline"><img src="./creator.jpg" alt="">@饼干哥哥 出品</div><div id="menu">
+<svg id="crest" viewBox="0 0 212 56" fill="none" aria-hidden="true">
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="0.14" y2="1"><stop stop-color="#fff3b1"/><stop offset=".6" stop-color="#d89c48"/><stop offset="1" stop-color="#865321"/></linearGradient>
+<g id="wing" fill="url(#leaf)"><path d="M80 15Q47 14 0 1Q12 21 80 20M80 23Q49 23 18 16Q32 30 82 27M82 30Q60 32 34 27Q46 38 84 34M85 37Q70 40 51 36Q62 45 89 41"/></g></defs>
+<use href="#wing"/><use href="#wing" transform="translate(212) scale(-1 1)"/>
+<path d="M80 7Q95 10 106 1Q117 10 132 7Q134 42 106 55Q78 42 80 7Z" fill="url(#leaf)"/>
+<path d="M84 11Q95 14 106 6Q117 14 128 11Q130 38 106 50Q82 38 84 11Z" fill="#510f1e"/>
+<g stroke="currentColor" stroke-width="2.3"><circle cx="106" cy="21" r="6"/><circle cx="93" cy="26" r="4.2"/><circle cx="119" cy="26" r="4.2"/><path d="M106 26V44M93 30V35M119 30V35"/></g></svg>
+<div id="kicker">QUIDDITCH</div><h1>哈利·波特</h1>
+<div class="orn"><h2>魁地奇飞行杯</h2></div>
+<div id="pick"><button id="prev" aria-label="上一个球员">‹</button><div><p id="name"></p><p id="ability"></p></div><button id="next" aria-label="下一个球员">›</button></div>
+<button class="primary" id="play">开始比赛</button><button id="how">✧　飞行手册　✧</button>
+</div>
+<div id="controls">
+ <span class="keys"><kbd>W / ↑</kbd>前飞</span><span class="keys"><kbd>S / ↓</kbd>掉头，按住继续飞</span><span class="keys"><kbd>A D / ← →</kbd>或拖动鼠标转向</span><span class="keys"><kbd>E C</kbd>升降</span>
+ <span class="keys"><kbd>Shift</kbd>冲刺</span><span class="keys"><kbd>Q</kbd>传球</span><span class="keys"><kbd>空格</kbd>投球 / 抢断</span>
+ <span class="keys"><kbd>F</kbd>震荡咒</span><span class="keys"><kbd>G</kbd>护盾咒</span>
+ <span class="mobile">摇杆上推前飞，下拉掉头，左右转向　·　右手升降、冲刺、传球、投球和施法</span>
+</div>
+</section>
+<div class="cover" id="game" hidden>
+ <div id="score">我方 <b id="points"></b><b id="time"></b><span id="opponent"></span></div>
+ <div id="stageGroup"><div id="stage"></div><span id="goal">目标 <b id="target"></b></span></div>
+ <div id="pressure"></div><div id="spellAlert" role="alert"></div><div id="msg"></div><div id="reticle"></div>
+ <svg id="compass" viewBox="-48 -75 96 150" aria-label="球场方位图">
+ <ellipse rx="46" ry="73" stroke="#eacc8f" stroke-width="1.6" fill="#0a1623c9"/>
+ <g stroke="#ecd69f70" fill="none" stroke-width=".9"><ellipse rx="42" ry="69"/><path d="M-42 0H42"/><ellipse rx="13" ry="11"/>
+ <path d="M-34 -40.46H34M-34 40.46H34" stroke="#ffe4a7" stroke-dasharray="3 3" stroke-width="1.3"/></g>
+ <g fill="#f6c86e" opacity=".13"><path d="M-34 -40Q0 -98 34 -40Z"/><path d="M-34 40Q0 98 34 40Z"/></g>
+ <g stroke="#ffd460" stroke-width="2" fill="none"><circle cy="-55" r="3"/><circle cx="-8" cy="-55" r="3"/><circle cx="8" cy="-55" r="3"/></g>
+ <g stroke="#b7cad9" stroke-width="2" fill="none"><circle cy="55" r="3"/><circle cx="-8" cy="55" r="3"/><circle cx="8" cy="55" r="3"/></g>
+ <g id="friendDots" fill="#ff725d"><circle r="3"/><circle r="3"/><circle r="3"/><circle r="3"/></g>
+ <g id="foeDots" fill="#6efad6"><circle r="3.3"/><circle r="3.3"/><circle r="3.3"/></g>
+ <circle id="radarTarget" fill="none" stroke="#ffd258" r="6.5" stroke-width="1.8"/>
+ <g id="bearing"><path d="M0 -31L-15 -26L0 0L15 -26Z" fill="#ffdc8433"/><path d="M0 -9L6 6L0 3L-6 6Z" fill="#fff2b1" stroke="#64281b" stroke-width="1.5"/></g>
+</svg>
+<div id="turnCue" hidden></div>
+<div id="hint"></div><div id="pilot"></div>
+ <div id="spells" role="group" aria-label="法术">
+  <button id="bolt" type="button" class="spell" aria-label="震荡咒" aria-keyshortcuts="F">
+   <span class="spellIcon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+     <path d="M8 24a16 16 0 0 1 18-16m12 8a16 16 0 0 1-15 24" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+     <path d="m41 4-9 16 12-1-20 11 3-7-13 3L33 8l-4 8z" fill="#fff8cd"/>
+     <path d="m19 29-3-13-3 10-10-4 7 9-8 5 11-1 2 10 4-10 12 2z" fill="currentColor"/>
+     <path d="m17 29-1-5-2 5-5-2 4 5-3 1h5l.6 5 2.4-5 6 1z" fill="white"/>
+    </svg>
+   </span>
+   <span class="spellLabel">震荡咒<span class="spellCd" id="boltCd">F</span></span>
+  </button>
+  <button id="ward" type="button" class="spell" aria-label="护盾咒" aria-keyshortcuts="G">
+   <span class="spellIcon" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none">
+     <path d="M24 4Q16 10 7 10Q6 34 24 44Q42 34 41 10Q32 10 24 4Z" fill="#13476e" stroke="#e5ffff" stroke-width="2.5"/>
+     <path d="M24 9Q19 13 11 14Q12 30 24 39Z" fill="currentColor" fill-opacity=".8"/>
+     <path d="M24 9Q29 13 37 14Q36 30 24 39Z" fill="#38bbdb" fill-opacity=".6"/>
+     <path d="M24 10Q26 21 35 22Q26 23 24 35Q22 23 13 22Q22 21 24 10Z" fill="white"/>
+    </svg>
+   </span>
+   <span class="spellLabel">护盾咒<span class="spellCd" id="wardCd">G</span></span>
+  </button>
+ </div>
+ <div id="flight">
+  <div id="telemetry"><span id="speed"></span><span id="distance"></span></div>
+  <span id="sprintLabel">冲刺</span><div id="burn"><div id="stamina"></div></div>
+ </div>
+</div>
+<div id="touch" hidden>
+ <div id="joystick"><i>前飞</i><i>掉头</i><i>左转</i><i>右转</i><div id="knob"></div></div>
+ <button id="rise">上升</button><button id="sink">下降</button><button id="boost">冲刺</button>
+ <button id="pass">传球</button><button id="shoot">投球</button>
+</div>
+<nav id="tools"><button id="sound" title="静音或恢复声音 (M)"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="off" d="M16 9L22 15M22 9L16 15"/></svg></button><button id="mix" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 3V12M4 16V21M12 3V7M12 11V21M20 3V15M20 19V21"/><circle cx="4" cy="14" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="20" cy="17" r="2"/></svg>混音</button><button id="pause" title="暂停 (P)" aria-label="暂停" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></svg></button></nav>
+<section id="mixer" hidden>
+<h2>球场混音</h2>
+<label>观众席<input name="crowd" type="range" aria-label="观众席音量"><output></output></label>
+<label>飞行风声<input name="wind" type="range" aria-label="飞行风声音量"><output></output></label>
+<label>比赛音效<input name="effects" type="range" aria-label="比赛音效音量"><output></output></label>
+<label>魔法配乐<input name="music" type="range" aria-label="魔法配乐音量"><output></output></label>
+<div><button id="restore">还原</button><button id="done">完成</button></div>
+</section>
+<section id="modal" class="cover" hidden><article><h2 id="heading"></h2><p id="description"></p><div id="actions"></div></article></section>
+</main><script>/* GAME */</script></body></html>

@@ -1,0 +1,92 @@
+/* Teaching uses the same battle layout and controls as identity mode. */
+.modes .teach-entry{
+ background:linear-gradient(112deg,#13342d,#286050 52%,#102c26);color:#fff1bd;
+ border-color:#daa75c;box-shadow:inset 0 0 0 2px #14382d,inset 0 0 0 3px #e9c4816e,0 2px 6px #27190675
+}
+.modes .teach-entry:not(.done)::before{
+ content:"";position:absolute;width:.58em;height:.58em;border-radius:50%;top:-.2em;right:-.14em;
+ border:1px solid #ffd684;background:#c52d11;box-shadow:0 0 6px #ee8722
+}
+.modes .teach-entry.done{background:#f6deb480;color:#255348;box-shadow:inset 0 0 0 2px #fff8e357;border-color:#776947}
+.guide-intro{display:grid;grid-template-columns:30% 1fr;gap:1.5em;align-items:center;text-align:left}
+.guide-portrait{position:relative;overflow:hidden;aspect-ratio:2/3;border:1px solid #eac47a;border-radius:.42em;box-shadow:0 4px 12px #15050077}
+.guide-portrait b{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#190b05ef 60%);font:bold 1.05em/1.5 Georgia,var(--serif);color:#ffe8ad;text-align:center;padding:25% 0 9%}
+.guide-intro h3{font:700 1.35em/1.4 var(--serif);color:#ffda8e}
+.guide-intro p,.guide-intro small{display:block;margin-top:.65em;line-height:1.65;text-wrap:pretty}
+.guide-intro small{color:#ddc298}
+.teach-actions{flex-wrap:wrap}
+.tutoring .field{gap:.6vh;padding:0 .45em}
+.tutoring .field #caption{display:none}
+.coach{
+ display:grid;justify-items:center;gap:.5em;max-width:100%;padding:.6em 2em;
+ background:linear-gradient(90deg,transparent,#190d06d9 13% 87%,transparent);
+ border-block:1px solid;border-image:linear-gradient(90deg,transparent,#b98842,transparent) 1;
+ font-size:clamp(13px,min(1.24vw,2.06vh),21px);text-shadow:0 1px 3px #190901
+}
+.coach-title{display:flex;gap:1.15em;color:#f4d194;align-items:center;line-height:1.24;font-weight:600}
+.coach-title span{color:#a5e3ca;font-size:.87em}
+.coach-title strong{font:700 1.24em/1.25 var(--serif);color:#ffe1a0;letter-spacing:.09em}
+.coach p{line-height:1.5;color:#fff2d9;text-wrap:balance}
+.coach-progress{display:flex;gap:.35em;align-items:center}
+.coach-progress i{width:.57em;height:.57em;rotate:45deg;background:#381c0a;border:1px solid #96713d}
+.coach-progress .done{background:#4a9d81;border-color:#98dfbc}
+.coach-progress .now{background:#ffe285;border-color:#fff2c8;box-shadow:0 0 .54em #ffb63a}
+.tutoring .handcard:not(.guided,.raised){filter:brightness(.73)}
+.tutoring .guided:is(.end,.handcard,.power),.tutoring .choices .guided,.tutoring .fighter.guided .avatar{
+ z-index:4;outline:2px solid #fff2ab;outline-offset:1px;
+ box-shadow:0 0 0 4px #9b5218,0 0 18px 4px #ffb029e0;animation:guide-beacon 1.3s ease-in-out infinite alternate
+}
+.tutoring .guided:is(.power,.handcard){filter:brightness(1.12)}
+.tutoring .fighter.guided .avatar{z-index:-1}
+.tutoring .fighter.guided .aim{background:#72200c;border-color:#fff4ac}
+.tutoring .handcard.guided{translate:0 -.58vh}
+.tutoring .handcard.guided .label{color:#180e04}
+.tutoring .end:not(.guided):not(:disabled){filter:saturate(.6) brightness(.8)}
+.tutoring .mine:has(.power.guided) .avatar{box-shadow:none}
+.tutoring .coach.remind{animation:coach-remind .45s ease-out}
+@keyframes guide-beacon{to{box-shadow:0 0 0 3px #de8228,0 0 9px 2px #ffc24bcc;outline-color:#ffdc79}}
+@keyframes coach-remind{25%{color:#ffdfa3;transform:translateX(3px);filter:brightness(1.65)}65%{transform:translateX(-3px)}}
+@media(max-width:720px) and (orientation:portrait){
+ .choose .modes{width:96%;gap:1vw;font-size:clamp(11px,3.12vw,16px)}
+ .choose .modes button{min-width:0;padding:.64em .1em;width:18.4vw;white-space:nowrap;letter-spacing:.035em}
+ .choose .modes button svg{display:none}
+ .guide-intro{gap:.8em;grid-template-columns:26% 1fr}
+ .guide-intro p,.guide-intro small{line-height:1.51}
+ .guide-intro h3{font-size:1.14em}
+ .guide-portrait{aspect-ratio:1/2}
+ .guide-portrait .portrait{width:132%;left:-16%}
+ .guide-portrait b{font-size:.86em}
+ .teach-actions button svg{display:none}
+ .content>.teach-actions{gap:.6em}
+ .content>.teach-actions button{padding:.68em .55em}
+ .coach{padding:.5em .75em;font-size:clamp(12px,min(3.56vw,1.95vh),16px);gap:.38em}
+ .coach-title{gap:.72em}
+ .coach-title strong{font-size:1.16em}
+ .coach p{line-height:1.42}
+ .tutoring .field:has(.choices) .coach{padding:.16em .25em;gap:.26em}
+ .tutoring .hand.crowd .guided{translate:0 0;outline-offset:-2px;box-shadow:inset 0 0 0 3px #ffebac}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .coach{font-size:clamp(10px,2.75vh,13px);padding:.22em 1em;gap:.18em}
+ .tutoring .field:has(.choices){flex-direction:row;gap:1em}
+ .tutoring .field:has(.choices) .coach{max-width:62%;padding:.25em .7em}
+ .tutoring .field:has(.choices) .choices{flex:none}
+ .guide-intro{grid-template-columns:21% 1fr;font-size:.93em}
+ .guide-intro p,.guide-intro small{margin-top:.3em;line-height:1.37}
+ dialog:has(.teach-actions) h1{padding:.38em 0 .15em}
+ .content>.teach-actions{margin-top:.72em}
+}
+@media(prefers-reduced-motion:reduce){
+ .tutoring .guided,.tutoring .fighter.guided .avatar,.coach{animation:none!important}
+}
+.tutoring .field{z-index:15;pointer-events:none}
+.tutoring .field button{pointer-events:auto}
+.tutoring .coach{background:linear-gradient(90deg,transparent,#190d06f5 10% 90%,transparent)}
+.tutoring .rivals:has(.guided) .fighter:not(.guided) .avatar{filter:brightness(.78)}
+.tutoring .rival.guided .aim{font-size:.9em;letter-spacing:.1em;padding:.2em .56em;line-height:1.3}
+.tutoring .choices [data-act=pass]{opacity:.7}
+.tutoring .coach.remind .coach-title strong{font-size:1.06em;color:#ffdc72;letter-spacing:0}
+@media(max-width:720px) and (orientation:portrait){
+ .tutoring .rival.guided .aim{font-size:.8em;top:28%;padding:.14em .26em;letter-spacing:0}
+ .tutoring .coach.remind .coach-progress{display:none}
+}

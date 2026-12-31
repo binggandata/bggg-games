@@ -1,0 +1,29 @@
+.praiseList{display:grid;gap:2.1cqw}
+.praiseRow{background:linear-gradient(#fffdf5,#fff1cf);color:#583118;border:.34cqw solid #dfba81;border-radius:3cqw;padding:2.2cqw 2.85cqw;box-shadow:0 .55cqw .45cqw #80551f24}
+.praiseRow.current{border-color:#30806c;box-shadow:0 0 0 .4cqw #30806c}
+.praisePlay{display:flex;align-items:center;width:100%;gap:2cqw;color:inherit;text-align:left}
+.praisePlay span{flex:1;line-height:1.22;font-size:3.68cqw}
+.praisePlay small{display:block;color:#926543;margin-top:.6cqw;font-size:2.94cqw;font-weight:600}
+.praisePlay strong{color:#126451;font-size:3.3cqw}
+.praisePlay canvas{width:10.6cqw;border-radius:50%;box-shadow:0 .35cqw .8cqw #5322054a}
+.praiseText{font-size:4.35cqw;font-weight:800;line-height:1.25;margin:1.9cqw 0 .7cqw}
+.praiseText i{display:block;font:600 3.28cqw/1.25 Arial,sans-serif;color:#187461;margin-top:.4cqw}
+.praiseGloss{font-size:3.54cqw;color:#a25021;font-weight:650;margin-top:1.1cqw}
+.praiseActions{display:flex;gap:1.8cqw;margin-top:1.9cqw}
+.praiseActions button{background:linear-gradient(#fffbec,#f8e2ae);border:.27cqw solid #e2b673;border-radius:5cqw;font-size:3.23cqw;color:#704017;flex:1;min-height:8.25cqw}
+.praiseActions [aria-expanded=true]{color:#fff6dc;background:#216154;border-color:#124e43}
+.praiseGloss small,.studyInfo small{display:block;font-size:3.05cqw;color:#805b3c;font-weight:500;line-height:1.4;margin-top:.5cqw}
+.praiseTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw;margin-bottom:2.5cqw}
+.praiseTabs button,.studyShow,.studySlow{background:linear-gradient(#fff8e1,#f6d186);border:.25cqw solid #dea45f;border-radius:2.6cqw;min-height:9.4cqw;box-shadow:0 .44cqw .27cqw #98653168;color:#693e19;font-size:3.45cqw}
+.praiseTabs button[aria-pressed=true],.studyShow[aria-expanded=true]{background:linear-gradient(#397c6e,#1a5549);color:#fff6da;border-color:#205c4d}
+.praiseStudy{display:grid;gap:1.8cqw}
+.studyCard{display:grid;grid-template-columns:minmax(0,1fr) 15.6cqw;gap:0 1.4cqw;align-items:center;background:#fffaf1;border:.3cqw solid #e3c38c;border-radius:2.7cqw;padding:1.8cqw}
+.studyCard.current{outline:.42cqw solid #266c59}
+.studyPlay{display:flex;align-items:center;gap:1.4cqw;text-align:left;color:#673a20;font-size:3.54cqw}
+.studyPlay canvas{width:10cqw}
+.studyPlay strong{font-size:3cqw;white-space:nowrap;color:#1c7060;margin-left:auto}
+.studyInfo{position:relative;grid-column:1/-1;margin-top:2.1cqw;border-top:.28cqw dashed #ddb37b;padding:1.8cqw 0 .3cqw;font-size:4cqw}
+.studyInfo>b,.studyInfo>i{color:#215c4d;display:block;margin-right:16cqw}
+.studyInfo i{font:600 3.2cqw/1.38 Arial,sans-serif}
+.studyInfo .characters{margin-top:1.7cqw}
+.studySlow{width:14cqw;min-height:7.4cqw;position:absolute;right:0;top:1.25cqw}

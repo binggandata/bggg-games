@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#5dcff8">
+<link rel="icon" href="data:,"><title>炸弹萌岛 · AI 水球派对</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<main id="app" data-state="ready">
+  <header>
+    <div class="brand">
+      <canvas id="logo" role="img" aria-label="炸弹萌岛"></canvas>
+      <div class="credit"><img src="producer.jpg" alt="">@饼干哥哥 出品</div>
+    </div>
+    <div class="timer wood"><canvas id="clock"></canvas><canvas id="digits" aria-label="剩余时间 03:00"></canvas></div>
+    <div class="tools">
+      <button id="room" title="好友联机" class="square panel"><canvas></canvas><span>好友联机</span></button>
+      <button id="sound" title="声音设置" class="square panel"><canvas></canvas></button>
+      <button id="help" title="玩法说明" class="square panel"><canvas></canvas></button>
+      <button id="pause" title="暂停游戏 (P)" class="square panel"><canvas></canvas></button>
+    </div>
+  </header>
+  <div class="field"><canvas id="game" width="1152" height="864" aria-label="炸弹萌岛对战地图"></canvas><div id="toast" hidden></div></div>
+  <div class="mode wood">
+    <button class="switch back" title="上一种模式"><canvas></canvas></button>
+    <button id="modeName" title="选择玩法">救援对决</button>
+    <button class="switch" title="下一种模式"><canvas></canvas></button>
+  </div>
+  <section class="roster panel"><h2><canvas id="swords"></canvas><span id="lineup">对战阵容</span></h2><div id="players"></div></section>
+  <div id="choices" class="panel">
+    <button id="chooseMap"><canvas></canvas><span></span><b>›</b></button>
+    <div><button id="humans"></button><button id="level"></button></div>
+  </div>
+  <section class="stats panel" aria-label="可用弹量、能力与道具"><h2 id="statName">我的属性</h2><div id="items"></div></section>
+  <div class="guide panel" id="guide"></div>
+  <button class="action gold" id="action"><canvas></canvas><span>开始游戏</span></button>
+  <div class="pads">
+    <div class="touch"><div class="pad" aria-label="方向键">
+      <i></i><b class="n"></b><b class="s"></b><b class="e"></b><b class="w"></b>
+    </div>
+    <button class="drop gold" aria-label="放炸弹"><canvas></canvas></button></div>
+  </div>
+</main>
+<div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="dialog panel">
+  <button id="close" title="关闭"><canvas></canvas></button>
+  <h1 id="modalTitle"></h1><div id="content"></div><div id="options"></div>
+</section></div>
+<script>
+'use strict';
+// SCRIPT
+</script>
+</body>
+</html>

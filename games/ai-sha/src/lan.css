@@ -1,0 +1,173 @@
+.play-buttons .primary{width:9em}
+.play-buttons .lan-start{margin-left:.55em}
+.lan-start:after{background:linear-gradient(100deg,#0729227a,transparent,#0d392ed4),linear-gradient(#327a6c,#135041 58%,#0c302d)}
+.lan-start{color:#fff1bf;text-shadow:0 2px 2px #124239}
+.hero .bio .long-name{font-size:1.48em;letter-spacing:-.035em}
+.fightertext strong,.picktile strong{white-space:nowrap}
+.picktile[data-id="20"] strong,.picktile[data-id="22"] strong{font-size:.78em}
+dialog:has(.net-entry,#netRoom){
+ width:min(94vw,38em);border:1px solid #d8aa60;
+ background:linear-gradient(#291c10cb,#1d110a 59%),var(--river) center 32% /cover;
+ box-shadow:0 20px 80px #100805bc,inset 0 0 0 4px #28170b,inset 0 0 0 5px #a97f44
+}
+dialog.wide:has(#netRoom){width:min(94vw,53em)}
+dialog:has(.net-entry,#netRoom) h1{font-size:2.05em;padding:.62em 0 .34em}
+dialog:has(.net-entry,#netRoom) .content{padding:.55em 1.65em 1.3em}
+.net-entry,#netRoom{color:#fde5b3;line-height:1.45}
+.net-modes,.net-bar,.net-muster,.net-top,.net-invite,.net-seats,.net-bottom,.net-selection,.net-divider{
+ display:flex;align-items:center;justify-content:space-between;gap:.6em
+}
+.net-modes button,.net-seat,#netRoster button,.net-bar input,.net-invite input{
+ border:1px solid #906537;background:#25160e;color:#fbe6b6;border-radius:.32em;
+ font:inherit;min-width:0
+}
+.net-bar input:focus,.net-invite input:focus{outline:1px solid #ffdfa2}
+.net-modes button{flex:1;padding:.62em .2em;background:#2f1c10d6;font:700 1.05em var(--serif);white-space:nowrap}
+.net-modes .chosen{background:linear-gradient(120deg,#671909,#a3371d,#73180b);border-color:#ffde91;box-shadow:inset 0 0 0 2px #50150e}
+.net-modes button svg{width:1.15em;height:1.15em}
+.net-rule,.net-entry .net-message{margin:.8em auto;text-align:center;font-size:.9em;color:#f6dfbd}
+.net-entry .net-message{margin-bottom:0}
+.net-muster{justify-content:flex-start;gap:1em;background:linear-gradient(90deg,#2a423a9e,#102320db);border-block:1px solid #bc935e;margin:1.15em 0}
+.net-muster h3{margin:.07em 0;font:bold 1.5em Georgia,var(--serif)}
+.net-muster small,.net-side small,.net-top small,.net-bottom small{color:#e5d5bb}
+.net-portrait{position:relative;width:23%;aspect-ratio:1;overflow:hidden}
+.net-portrait .portrait{top:-5%}
+.net-side{display:grid;text-align:right;margin-left:auto;padding-right:1em}
+.net-link{color:#94ead9;font:600 .93em var(--serif);justify-self:end;margin-top:.6em}
+.net-side strong{font:bold 1.26em var(--serif)}
+.net-divider{margin:1em auto .8em;color:#d5b588;font-size:.87em}
+.net-divider:before,.net-divider:after{content:"";height:1px;background:#c99a5061;flex:1}
+.net-bar .gold:only-child{width:100%;padding-block:.65em}
+.net-bar input,.net-invite input{flex:1;height:2.8em;padding:.35em .7em;user-select:text;background:#120b07c9}
+.net-bar input{letter-spacing:.23em;text-align:center;font-weight:bold;text-transform:uppercase}
+.net-bar button,.net-invite button,.net-bottom button{margin:0;white-space:nowrap;min-height:2.65em}
+.net-top{font:bold 1.15em var(--serif)}
+.net-top b{font:bold 1.35em Georgia;color:#92ebcc;letter-spacing:.1em}
+.net-invite{margin:.72em 0 1em}
+.net-invite input{font-size:.9em;letter-spacing:.02em}
+.net-seats{justify-content:center}
+.net-seat{width:19%;aspect-ratio:1 / 1.14;max-height:18.5vh;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:.28em .1em}
+.net-seat .portrait,#netRoster .portrait{z-index:-2;top:-7%}
+.net-seat:before,#netRoster button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 28%,#140a0491 58%,#180b05 94%)}
+.net-seat.free{border-style:dashed;background:#2c1c1294;color:#b19977}
+.net-seat.free svg{width:30%;height:auto;margin:auto}
+.net-seat.is-me{border-color:#ffdf81;box-shadow:0 0 11px #ffc64c6e}
+.net-seat small{position:absolute;top:4%;left:5%;padding:.12em .4em;background:#281606df;border-radius:3px;color:#ffdd9f;font:600 .8em var(--serif)}
+.net-seat strong{font:bold 1em Georgia,var(--serif);text-shadow:0 2px 3px #090503}
+.net-seat span{font-size:.81em}
+.net-seat.is-me span{color:#91ebd2}
+.net-selection{margin:.9em auto .55em;border-top:1px solid #ac7d4259;padding-top:.64em}
+.net-selection b{font:700 1.08em var(--serif);white-space:nowrap}
+.net-selection span{font-size:.85em;text-align:right}
+.net-selection strong{color:#91ebd2}
+#netRoster{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.32em;max-height:30vh;overflow:auto;padding:.18em;scrollbar-width:thin}
+#netRoster button{position:relative;overflow:hidden;aspect-ratio:.73;justify-content:center;align-items:end;isolation:isolate}
+#netRoster button span{font:bold clamp(8px,.66em,14px) Georgia,var(--serif);line-height:1.02;padding-bottom:4px;letter-spacing:-.035em}
+#netRoster button:before{background:linear-gradient(transparent 41%,#160703ed 90%)}
+#netRoster button:disabled{opacity:.42;filter:grayscale(.9)}
+#netRoster button[aria-pressed=true],#netRoster button:hover{border-color:#ffda88;box-shadow:0 0 0 1px #ffda88}
+#netRoster button[aria-pressed=true]:after{content:"✓";position:absolute;top:0;left:0;color:#ffedbe;background:#8f2410;padding:0 .25em;font-size:.76em}
+.net-bottom{padding-top:1em}
+.net-bottom small{font-size:.84em;text-align:center}
+.net-status{color:#97ebd3}
+.net-status span{font-family:Georgia;letter-spacing:.05em}
+@media(max-width:900px){
+ .play-buttons .primary{width:8.7em}
+ .pool .picktile[data-id="20"] strong,.pool .picktile[data-id="22"] strong{font-size:clamp(9px,2.35vw,.85em);letter-spacing:-.04em}
+ #netRoster{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(min-width:901px){
+ .pool .picktile[data-id="20"] strong,.pool .picktile[data-id="22"] strong{font-size:min(.78em,1vw);letter-spacing:-.035em}
+}
+@media(max-width:720px) and (orientation:portrait){
+ .play-buttons .wing{display:none}
+ .play-buttons .primary{width:44vw;font-size:min(5vw,2.8vh);height:2.68em}
+ .music-switch{flex:none}
+ .lobby header,.battle header{padding-inline:2vw}
+ .battle nav,.lobby nav{gap:.35em}
+ .battle nav .round,.lobby nav .round{width:2.25em;height:2.25em}
+ .battle nav .aux{padding-inline:2px}
+ .lobby nav .aux{gap:.17em}
+ .battle .switch{font-size:.84em}
+ .battle .net-status{font-size:.8em}
+ .battle .net-status svg{display:none}
+ .drafttabs button{padding:.5em .63em;font-size:.95em}
+ dialog:has(.net-entry,#netRoom) .content{padding:.7em .86em 1em}
+ dialog:has(.net-entry,#netRoom) h1{font-size:1.85em}
+ .net-top{font-size:1em}
+ .net-modes,.net-seats{gap:.28em}
+ .net-muster{gap:.58em}
+ .net-side{padding-right:.4em}
+ .net-muster h3{font-size:1.08em}
+ .net-modes button{font-size:.93em}
+ .net-modes button svg,.net-bottom button svg,.net-invite button svg{display:none}
+ .net-invite button,.net-bottom button{padding-inline:.68em}
+ .net-seat{width:26%;aspect-ratio:.76}
+ .net-seat strong{font-size:.83em;line-height:1.1}
+ .net-seats[data-size="5"] .net-seat{aspect-ratio:.57;font-size:.87em}
+ .net-selection{align-items:flex-start}
+ #netRoster{grid-template-columns:repeat(7,minmax(0,1fr));gap:.24em;max-height:34vh}
+ #netRoster button{aspect-ratio:.8}
+ .fighter[data-id] .fightertext strong{letter-spacing:-.035em}
+ .fighter[data-long] .fightertext strong{font-size:min(3vw,1.15em)}
+}
+@media(max-width:370px) and (orientation:portrait){
+ .lobby nav .aux svg,.battle .switch svg{display:none}
+ .battle nav .aux svg{width:18px;height:18px}
+ .net-bottom{gap:.2em}
+ .net-selection span{font-size:.8em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .net-seat{max-height:22vh}
+ .net-seat small{font-size:.71em}
+ #netRoster{grid-template-columns:repeat(14,minmax(0,1fr))}
+ .net-bottom{padding:.45em 0}
+ .net-seats{max-height:24vh}
+}
+/* The speakers share the centre strip with the battle hint. */
+.playing .field #caption{display:none;position:static;transform:none;font-size:1em;box-shadow:none;line-height:1.3;background:none;border:0;padding:0}
+.playing .field:not(:has(.choices)) #caption.on{display:block}
+.playing .field:has(#caption.on) .quote{display:none}
+.net-seat,#netRoster button{container-type:inline-size}
+.net-seat strong{font-size:min(1em,15cqw);line-height:1.06;max-width:100%;text-align:center}
+#netRoster button span{font-size:min(.68em,17.7cqw);max-width:100%;text-align:center}
+#netRoster button:is([data-id="18"],[data-id="2"]) span{font-size:min(.66em,15.2cqw)}
+#netRoster button:is([data-id="22"],[data-id="26"]) span{font-size:min(.68em,19cqw)}
+#netRoster button:before{background:linear-gradient(transparent 28%,#160703a3 66%,#160703 96%)}
+@media(max-width:720px) and (orientation:portrait){
+ .battle header .switch,.battle nav button{flex-shrink:0}
+ .battle header nav{margin-left:auto;gap:min(1.15vw,.44em)}
+ .battle .field #caption{font-size:.93em}
+ #netRoster{grid-template-columns:repeat(6,minmax(0,1fr));max-height:26dvh}
+ #netRoster button{aspect-ratio:.91}
+ .net-seat strong{font-size:min(.98em,15.8cqw)}
+ .net-seat span{font-size:min(.86em,18cqw)}
+ .net-seat small{font-size:min(.79em,18cqw)}
+ .net-top{font-size:min(3.44vw,1em)}
+ .net-invite input{font-size:.79em}
+ .net-invite button{font-size:.91em}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #netRoster{grid-template-columns:repeat(5,minmax(0,1fr));max-height:20dvh}
+ dialog.wide:has(#netRoom) h1{font-size:1.55em;padding:.4em 0 .16em}
+ .net-invite{margin:.45em 0}
+ .net-selection{margin:.4em auto;padding-top:.3em}
+ .net-bottom{padding-top:.45em;font-size:.9em}
+ .net-seat.free{aspect-ratio:.8}
+ .net-bottom .net-message{line-height:1.15}
+}
+@media(max-height:540px) and (orientation:landscape){
+ dialog.wide:has(#netRoom){width:min(94vw,66em);font-size:clamp(10px,2.68vh,14px)}
+ dialog.wide:has(#netRoom) h1{font-size:1.65em;padding:.34em 0 .1em}
+ dialog.wide:has(#netRoom) .content{padding:.33em 1.2em .6em}
+ #netRoom{display:grid;grid-template-columns:1fr 1.36fr;gap:.44em 1.2em}
+ .net-top,.net-invite,.net-seats,.net-bottom{grid-column:1}
+ .net-selection{grid-column:2;grid-row:1/3;display:block;margin:auto 0;border:none}
+ .net-selection span{display:block;text-align:left;margin-top:.52em;font-size:1em}
+ .net-invite{margin:0}
+ #netRoster{grid-column:2;grid-row:3/5;grid-template-columns:repeat(7,minmax(0,1fr));max-height:48dvh}
+ .net-seat{width:30%;max-height:26dvh}
+ .net-bottom{flex-wrap:wrap}
+ .net-bottom small{order:3;width:100%}
+}
+.net-help{max-width:32em;margin:auto;line-height:1.7}.net-help a{color:#ffd682;text-underline-offset:.25em}

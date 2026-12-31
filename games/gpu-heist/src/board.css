@@ -1,0 +1,89 @@
+/* Keep the classic board unchanged. The extra three columns share one scale
+   with the portraits and labels so both teams fit alongside the map. */
+#teams.lab{
+  --type:min(1.19vw,2.86vh,18px);
+  --row:min(7.35vh,4.85vw,68px);
+  width:min(98vw,1680px);padding:2vh min(1.1vw,16px);gap:1.25%;
+  grid-template-columns:27% minmax(0,1fr) 27%;
+}
+#teams.lab #lineups>div{--side:#6ff0ff;font-size:var(--type)}
+#teams.lab #lineups>div+div{--side:#ff725a}
+#teams.lab #lineups h3{
+  margin:0 0 .5em;font-size:1.24em;line-height:1.35;letter-spacing:.03em;
+  border-left:.2em solid currentColor;padding-left:.5em;
+}
+#teams.lab #lineups .statRow{
+  line-height:1.1;font-size:1em;display:grid;align-items:center;
+  grid-template-columns:2.58em minmax(0,1fr) 2.46em repeat(3,2.42em);
+  gap:.23em;height:var(--row);padding:0 .22em;
+}
+#teams.lab #lineups .columnNames{
+  height:2em;background:#cbe4f40c;color:#a9bbc7;text-align:center;
+  font-weight:600;border:0;
+}
+#teams.lab .columnNames span{font-size:.85em;line-height:1.3}
+#teams.lab .columnNames span:first-child{text-align:left;grid-column:1/3;padding-left:.42em}
+#teams.lab #lineups .playerRow{background:#4bc4e41f;box-shadow:inset .16em 0 var(--side)}
+#teams.lab #lineups img{width:100%;height:min(2.52em,calc(var(--row) - 3px))}
+#teams.lab .identity{display:grid;gap:.06em;min-width:0}
+#teams.lab .actorName,#teams.lab .assignment{line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+#teams.lab .assignment{margin:0;color:#94acb9;font-size:.83em;line-height:1.22}
+#teams.lab .playerRow .assignment{color:var(--side)}
+#teams.lab [data-state="失智"] .condition{color:#ff99dd}
+#teams.lab [data-state="训练中"] .condition{color:#70ffbf}
+#teams.lab [data-state="蒸馏中"] .condition{color:#ffda72}
+#teams.lab #lineups small,#teams.lab .rating{font:bold .94em/1.35 var(--mono);text-align:center}
+#teams.lab #lineups small{
+  margin:0;color:#f8fbfd;padding-bottom:2px;
+  background:linear-gradient(90deg,var(--side) var(--health),#66717a66 0) center bottom/100% 2px no-repeat;
+}
+#teams.lab .rating{color:#e1e8ec}
+#teams.lab [data-shift="gain"] .rating{color:#b2fc39}
+#teams.lab [data-shift="loss"] .rating{color:#ff9c88}
+#teams.lab .legend{gap:.6em;white-space:nowrap;font-size:min(1.16vw,2.9vh,16px)}
+#teams.lab .legend::after{content:'◇ 上下文泄露';color:#d990ff}
+#teams.lab #tactics{margin:1.3vh 0}
+#teams.lab #tacticalPanel::after{
+  content:'算力 → 射击伤害　　带宽 → 移速　　推理 → 蒸馏速度';
+  display:block;white-space:nowrap;text-align:center;color:#b6cbd6;
+  margin-top:1.8vh;padding:.56em 0;background:#c0e5ff0b;
+  font-size:min(1.16vw,2.95vh,16px);line-height:1.25;font-weight:600;
+}
+#teams.lab .boardTitle{gap:4px;white-space:nowrap}
+#teams.lab .boardTitle span{font-size:min(1.1vw,2.7vh,13px)}
+@media(max-width:860px){
+  #teams.lab{--type:min(1.42vw,2.95vh);grid-template-columns:28% minmax(0,1fr) 28%}
+  #teams.lab #lineups .statRow{grid-template-columns:2.04em minmax(0,1fr) 2.2em repeat(3,2.09em);gap:.1em;padding:0 .14em}
+}
+@media(max-aspect-ratio:6/5){
+  #teams.lab{
+    width:98vw;padding:1vh 1.5vw;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1vh 2vw;--type:min(2.76vw,1.9vh,17px);--row:min(4.72vh,10vw,68px);
+  }
+  #teams.lab #tacticalPanel{width:min(100%,59vh)}
+  #teams.lab .legend{font-size:min(2.8vw,1.85vh,15px)}
+  #teams.lab #tactics{margin:.75vh 0}
+  #teams.lab #tacticalPanel::after{margin-top:.55vh;font-size:min(2.88vw,1.8vh,14px);padding:.24em 0}
+  #teams.lab .boardTitle span{font-size:min(2.64vw,1.8vh,13px)}
+}
+
+
+#security{display:grid;grid-template-columns:2.6em repeat(16,minmax(0,1fr));align-items:center;gap:2px;margin:0 0 1vh;color:#ffb762;font:700 min(1.02vw,2.33vh,15px)/1.55 var(--mono)}
+#security b{font-family:inherit;letter-spacing:.12em}
+#security span{text-align:center;background:linear-gradient(currentColor,currentColor) left bottom/var(--hp) 2px no-repeat,#ffb56515}
+#security .lost{color:#65737e;text-decoration:line-through;background:#ffffff06}
+#security .turned{color:#6ffffc}
+#security .dazed{color:#ef97ff}
+#lineups h3 .securityCount{float:right;font-size:.82em;line-height:1.6;color:#ffb762}
+@media(max-aspect-ratio:6/5){
+  #security{font-size:min(2.68vw,1.8vh);margin-bottom:.6vh}
+  #teams.lab #tacticalPanel{width:min(100%,52vh)}
+  #teams.lab{--row:min(4.52vh,10vw,68px)}
+  #lineups h3 .securityCount{font-size:.76em}
+}
+
+@media(max-aspect-ratio:6/5){
+  #lineups h3 .securityCount{display:none}
+  #teams.lab #lineups .statRow{grid-template-columns:1.92em minmax(0,1fr) 2.04em repeat(3,1.9em)}
+  #teams.lab .columnNames span:first-child{font-size:.77em}
+}

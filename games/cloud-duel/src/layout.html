@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>云巅斗法 · 凡人修仙传同人乱斗</title>
+<style>/*STYLE*/</style>
+<!-- /*LICENSE*/ -->
+</head>
+<body>
+<main id="shell">
+<section id="lobby">
+  <div id="scenery"></div>
+  <header>
+    <div class="brand"><strong>云巅斗法</strong><em>同人</em><small>凡人修仙传　·　群仙乱斗</small></div>
+    <div id="credit"><img id="cookie" alt="" width="52" height="52"><span>@饼干哥哥 出品</span></div>
+    <div class="group" id="modes" role="group" aria-label="游玩模式"><button data-mode="0">单人游玩</button><button data-mode="1">双人同屏</button><button data-mode="2">新手模式</button></div>
+    <div class="tools"><button id="guide">✧　招式与操作</button><button id="listen">音效试听</button><button id="music" title="配乐">♫</button><button id="sound" title="音效"></button><button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  </header>
+  <div id="pick">
+    <section id="team">
+      <div id="matchups">
+        <h2>混战人数</h2>
+        <div class="group" id="counts" role="group" aria-label="混战人数">
+          <button data-count="2">2 人</button><button data-count="3">3 人</button><button data-count="4">4 人</button>
+        </div>
+        <span id="summary"></span>
+        <span class="how">点立绘换人</span><button id="next-party" title="切换天南三修、边界对阵、赌斗修士、统帅争锋">换一组阵容</button>
+      </div>
+      <div id="players" role="group" aria-label="选择要更换的角色"></div>
+      <div id="detail"></div>
+      <div class="roster" role="group" aria-label="角色列表"></div>
+    </section>
+    <section id="center">
+      <h2 class="caption">选择战场</h2>
+      <div id="arenas"></div>
+      <div id="level"></div>
+      <button class="action" id="fight">开 始 斗 法</button>
+      <div class="rules">每人两命　·　限时 90 秒</div>
+    </section>
+  </div>
+</section>
+<section id="match" hidden>
+  <canvas id="field" width="1600" height="900"></canvas>
+  <div id="hud"></div>
+  <button id="pause" aria-label="暂停" title="暂停 · Esc"><svg viewBox="0 0 24 24"><path d="M9 5V19M15 5V19" stroke-width="4"/></svg></button>
+  <button id="camera" aria-label="切换全景镜头" title="切换全景镜头 · V">全景</button>
+  <div id="tips"></div><div id="touch"></div>
+  <section id="mentor" aria-label="新手指导" hidden></section>
+  <section id="finale" aria-label="最后一击慢动作" hidden>
+    <div class="replay-mark">最后一击</div>
+    <div class="replay-move"><span></span><b></b></div>
+    <button id="skip-film" aria-label="跳过特写">跳过 <kbd>空格</kbd><svg viewBox="0 0 24 24"><path d="M4 6l8 6-8 6M12 6l8 6-8 6"/></svg></button>
+  </section>
+</section>
+<section id="results" aria-labelledby="report-title" hidden></section>
+<section id="shade" hidden><div id="dialog"></div></section>
+</main>
+<div id="rotate"><div>云巅斗法</div><svg viewBox="0 0 64 64"><rect x="9" y="21" width="46" height="26" rx="5"/><path d="M49 30v8M14 15Q23 3 43 10l-2-6M50 53Q41 63 21 56l1 5"/></svg>请横屏进入斗法</div>
+<script>/*CODE*/</script>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "name": "cloud-duel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/engine.mjs && node tests/ffa.mjs",
+    "test:motion": "node tests/motion.mjs",
+    "test:audio": "node tests/audio.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:maps": "node tests/platforms.mjs && node tests/ai-platforms.mjs",
+    "test:results": "node tests/resultStats.mjs && node tests/results.mjs",
+    "test:mentor": "node tests/lessons.mjs && node tests/mentor.mjs",
+    "test:finale": "node tests/replayBuffer.mjs && node tests/finisherAudio.mjs && node tests/finale.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.6",
+    "playwright-core": "1.58.0"
+  }
+}

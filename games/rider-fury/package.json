@@ -1,0 +1,20 @@
+{
+  "name": "rider-fury",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/physics.test.js tests/sound.test.js tests/arcade.test.js",
+    "preview": "python3 -m http.server 8353 --bind 127.0.0.1",
+    "test:audio": "node tests/listen.js",
+    "test:browser": "node tests/mix.js && node tests/controls.js && node tests/tour.js && node tests/combat.js && node tests/stunts.js && node tests/play.js --touch && node tests/play.js --fast"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.6",
+    "playwright-core": "1.58.0"
+  }
+}
